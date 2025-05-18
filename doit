@@ -1,0 +1,30 @@
+#! /usr/bin/env bash
+
+source tools/xplat_utils/set_common_rb.sh
+
+# --------------------
+# run it
+function run_it() {
+  # run from local venv
+  # export GEM_HOME=./venv/ruby/3.2.0
+  # ruby sample/main.rb
+  
+  bundle exec ruby src/main.rb "$@" | cmn_tee
+  cmn_check_rc 'run_it'
+}
+
+# --------------------
+# ---- Main
+tag="doit"
+
+cmn_main_setup "$tag"
+cmn_run_setup
+cmn_clean_out ver
+cmn_gen_files 'gen_constants' ''
+
+run_it "$@"
+
+cmn_version_info
+
+cmn_log_overall "$tag"
+exit "${OVERALLRC}"

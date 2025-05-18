@@ -1,0 +1,39 @@
+#! /usr/bin/env bash
+
+cmn_mod_dir_name="unset"
+cmn_version="unset"
+source tools/xplat_utils/set_common_rb.sh
+
+# --------------------
+function do_setup() {
+  gem build "${cmn_mod_dir_name}.gemspec"
+  cmn_check_rc 'gem build'
+
+  # NOTE: do not publish this sample gem!
+  # the publish disallowed by xplat.cfg entry do_publish.disallow
+  # just show the .gem has been created
+  ls -al "./${cmn_mod_dir_name}-${cmn_version}.gem"
+  # gem push "./${cmn_mod_dir_name}-${cmn_version}.gem"
+  # cmn_check_rc 'gem push'
+
+  # to delete gem:
+  # ensure API key has delete permissions
+  # gem yank -v 0.0.1 --host https://rubygems.org -V rb_cfg_parser
+}
+
+# --------------------
+# ---- Main
+tag="do_publish"
+
+cmn_main_setup
+cmn_run_setup
+cmn_clean_publish
+
+cmn_do_publish 'gen_constants' ''   # don't use cmn_tee
+cmn_check_rc
+if [ "$OVERALLRC" = 0 ] || [ "$1" = "allow" ]; then
+  do_setup
+fi
+
+cmn_log_overall "$tag"
+exit "${OVERALLRC}"

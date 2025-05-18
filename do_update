@@ -1,0 +1,28 @@
+#! /usr/bin/env bash
+
+cmn_mod_dir_name="unset"
+cmn_version="unset"
+source tools/xplat_utils/set_common_rb.sh
+
+export tag="do_update"
+cmn_activate_env
+
+# rm -rf
+echo "=== before:"
+rm -rf ./venv/ruby/3.2.0/gems/${cmn_mod_dir_name}-0.0.1
+rm -rf ./venv/ruby/3.2.0/gems/${cmn_mod_dir_name}-0.0.2
+ls -dal  ./venv/ruby/3.2.0/gems/devrb_gem*
+
+# update the local modules
+echo "=== install:"
+GEM_HOME=./venv/ruby/3.2.0 gem install --verbose --local "./${cmn_mod_dir_name}-${cmn_version}.gem"
+
+# gem install --force --install-dir .\install_3 --conservative --bindir .\install_3\bin --no-document --local *.gem
+# TODO add here as necessary
+
+echo "=== after:"
+ls -dal  ./venv/ruby/3.2.0/gems/devrb_gem*
+
+echo
+echo "---> ${tag}: checking for out of date gems ..."
+cmn_gem_outofdate

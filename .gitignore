@@ -1,0 +1,65 @@
+# macos
+/**/.DS_Store
+
+# emacs
+/.#*
+*~
+.~lock.*
+
+# vim
+*.swo
+*.swp
+
+# publish
+*.egg-info/
+/setup.py
+/pyproject.toml
+/MANIFEST.in
+
+# doc
+/Doxyfile
+
+# PyCharm
+/.idea/vcs.xml
+/.idea/workspace.xml
+
+# Compiled Python bytecode
+*.py[cod]
+__pycache__/
+/**/__pycache__/
+*$py.class
+.pytest_cache/
+cmake-build-debug
+cmake-build-release
+debug
+release
+.ruff_cache
+
+# UTs and other
+.coverage
+.coverage.*
+
+# output directories
+/out/
+dist
+/dist/*
+*.log
+build
+/build/*
+
+# local environment
+/venv/
+/tools/set_cfg.sh
+# generated file
+Findcpip.cmake
+zsubm_branch
+/staging/
+
+# ruby
+/.yardopts
+/.rubocop.yml
+/*.gem
+
+# personal files
+pf*
+/pf_*/
