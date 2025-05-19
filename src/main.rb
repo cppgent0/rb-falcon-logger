@@ -1,12 +1,36 @@
 # frozen_string_literal: true
-
-# this template should not be published;
-# this line shows a typical require line:
-# require 'devrb-gem-template'
 require 'json'
-require_relative '../lib/devrb_gem_template'
 
-log = Logger.instance
+# require 'rb-falcon-logger'
+require_relative '../lib/rb_falcon_logger'
+
+# set the log mode if in CLI
+mode = nil
+if ARGV.empty?
+  mode = 'normal'
+  log  = FalconLogger.new
+elsif ARGV[0] == 'null'
+  mode = 'null'
+  log  = FalconLogger.new(mode: mode)
+elsif %w[ut mock].include?(ARGV[0])
+  mode = ARGV[0]
+  log  = FalconLogger.new(mode: mode)
+end
+puts("@@@@@@@@@ mode  : #{mode}")
+
+# set the log format if in CLI
+if ARGV.length <= 1 || ARGV[1] == 'elapsed'
+  log_format = 'elapsed'
+elsif ARGV[1] == 'prefix'
+  log_format = 'prefix'
+elsif ARGV[1] == 'none'
+  log_format = 'none'
+else
+  puts("Invalid format: #{ARGV[1]}")
+  exit 1
+end
+puts("@@@@@@@@@ format: #{log_format}")
+log.set_format(log_format)
 
 # with verbose false, only get: err(), bug(), check(false), check_all(false), error(), critical(), exception()
 # others are suppressed
@@ -26,8 +50,9 @@ log.set_verbose(last_verbose)
 # cycles = int(self._num_lines / 31)
 # if cycles == 0:
 #   cycles = 1
-cycles = 1
 
+# # TODO: temp
+cycles = 1
 cycles.times do |i|
   log.set_verbose(last_verbose)
   puts("@@@@@@@@@ cycle #{i}: verbose: #{last_verbose} @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@")
@@ -85,48 +110,62 @@ cycles.times do |i|
   end
   log.line("after excp; val=#{val}")
 
-  # uncomment to check dts values
-  # if last_verbose
-  #   log.start("#{i}:", 'start of dts values')
-  #   sleep(0.250)
-  #   log.line("#{i}:", 'start + 250ms')
-  #   sleep(0.123)
-  #   log.line("#{i}:", 'start + 373ms')
-  #   log.ut_start_time(Time.now - 3599)
-  #   log.line("#{i}:", 'time - 3599')
-  #   sleep(0.50)
-  #   log.line("#{i}:", 'time - 3599 + 0.500')
-  #   sleep(0.50)
-  #   log.line("#{i}:", 'time - 3599 + 1.000')
-  #   sleep(0.001)
-  #   log.line("#{i}:", 'time - 3599 + 1.001')
-  # end
+  # do a save
+  log.save
 
-  # check if empty line works
-  log.debug('before empty line')
-  log.debug
-  log.debug('after  empty line')
-
+  #   # uncomment to check dts values
+  #   # if last_verbose
+  #   #   log.start("#{i}:", 'start of dts values')
+  #   #   sleep(0.250)
+  #   #   log.line("#{i}:", 'start + 250ms')
+  #   #   sleep(0.123)
+  #   #   log.line("#{i}:", 'start + 373ms')
+  #   #   log.ut_start_time(Time.now - 3599)
+  #   #   log.line("#{i}:", 'time - 3599')
+  #   #   sleep(0.50)
+  #   #   log.line("#{i}:", 'time - 3599 + 0.500')
+  #   #   sleep(0.50)
+  #   #   log.line("#{i}:", 'time - 3599 + 1.000')
+  #   #   sleep(0.001)
+  #   #   log.line("#{i}:", 'time - 3599 + 1.001')
+  #   # end
+  #
+  #   # check if empty line works
+  #   log.debug('before empty line')
+  #   log.debug
+  #   log.debug('after  empty line')
+  #
   # uncomment to test dots
-  log.set_max_dots(50)
-  log.line('before dots')
-  delay = 0.250
-  5.times do
-    log.dot
-    sleep(delay)
-    log.dot
-    sleep(delay)
-    log.dot
-    log.dot
-    sleep(delay)
-    log.dot
-    log.dot
-    sleep(delay)
-    log.dot
-  end
-  log.line('after dots1')
-  # sleep(delay)
-  log.line('after dots2')
+  # log.set_max_dots(50)
+  # log.line('before dots')
+  # delay = 0.250
+  # 5.times do
+  #   log.dot
+  #   sleep(delay)
+  #   log.dot
+  #   sleep(delay)
+  #   log.dot
+  #   log.dot
+  #   sleep(delay)
+  #   log.dot
+  #   log.dot
+  #   sleep(delay)
+  #   log.dot
+  # end
+  # log.line('after dots1')
+  # # sleep(delay)
+  # log.line('after dots2')
 
   last_verbose = !last_verbose
+end
+
+if %w[ut mock].include?(mode)
+  # print out ut lines
+  puts("@@@@@@@@@ #{mode}: number lines: #{log.ut_lines.length}")
+  log.ut_lines.each_with_index do |line, index|
+    puts(format('  %-2d] %s', index, line))
+  end
+elsif %w[null].include?(mode)
+  # check there's nothing to print
+  puts("@@@@@@@@@ #{mode}: number lines: #{log.ut_lines.length} (SHOULD BE 0)")
 end

@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 require 'json'
-require 'singleton'
 
 # import atexit
 # import copy
@@ -9,9 +8,7 @@ require 'singleton'
 
 # -------------------
 ## Sample gem source
-class Logger
-  include Singleton
-
+class FalconLogger
   ## logging formats
   class LogFormat
     include Enumerable
@@ -24,7 +21,10 @@ class Logger
     NONE = 3
   end
 
+  ## holds verbosity
   attr_writer :verbose
+
+  ## UT only: holds all lines printed
   attr_accessor :ut_lines
 
   ###
@@ -37,9 +37,9 @@ class Logger
   #                      "ut" or "mock": for UT purposes, saves lines in ut_lines array
   #                      "null": do no logging; see verbosity for an alternative
   def initialize(path = nil,
-                 max_entries = 10,
-                 loop_delay = 0.250,
-                 mode = nil)
+                 max_entries: 10,
+                 loop_delay: 0.250,
+                 mode: nil)
     ## the full path to the log file (if any)
     @path = path
     ## file pointer to destination file or stdout
@@ -81,18 +81,11 @@ class Logger
     #         @queue = nil
     #         ## flag to the thread to end the loop
     #         @finished = false
-    #
-    #         # === UT related
-    #
-    #         ## holds lines during UTs; must be a public attribute
-    #         self.ut_lines = []
 
     # === log_mode related
-    if mode.nil? || (mode == 'normal')
+    if mode.nil? || mode == 'normal'
       @logging_mode = 'normal'
-      # @log_it = @log_it_normal
-      # TODO: temp
-      @log_it = method(:_save)
+      @log_it       = method(:_log_it_normal)
 
       # initialize destination file pointer
       @fp = $stdout
@@ -103,16 +96,12 @@ class Logger
       #
       # @init_cfg(max_entries, loop_delay)
       # @init_thread()
-    elsif mode in ['ut', 'mock']
-      # @set_log_it_fn()
-      # TODO: temp
-      @log_it = method(:_save)
+    elsif %w[ut mock].include?(mode)
+      _set_log_it_ut_fn
     elsif mode == 'null'
-      # @log_it = @log_it_null
-      # TODO: temp
-      @log_it = method(:_save)
+      @log_it = method(:_log_it_null)
     else
-      raise(Exception('Unknown mode: "{mode}", choose "normal", "ut", "mock" or "null"'))
+      raise(ArgumentError, "Unknown mode: '#{mode}', choose 'normal', 'ut', 'mock' or 'null'")
     end
 
     # try ensure at least one save() and thread cleanup is done
@@ -186,40 +175,42 @@ class Logger
     @verbose = value
   end
 
-  #     # --------------------
-  #     ## set log line format.
-  #     #
-  #     # @param form  (str) either "elapsed" or "prefix" or throws excp
-  #     # @return nil
-  #     def set_format(form):
-  #         if form == 'elapsed':
-  #             @log_format = LogFormat::Elapsed
-  #         elsif form == 'prefix':
-  #             @log_format = LogFormat::PREFIX
-  #         elsif form == 'none':
-  #             @log_format = LogFormat::NONE
-  #         else:
-  #             raise Exception(f'Unknown format: "{form}", '  # pylint: disable=broad-exception-raised
-  #                             'choose "elapsed", "prefix" or "none"')
+  # --------------------
+  ## set log line format.
   #
-  #         if @logging_mode in ['ut', 'mock']:
-  #             @set_log_it_fn()
+  # @param form  (str) either "elapsed", "prefix", "non" or throws excp
+  # @return nil
+  def set_format(form)
+    if form == 'elapsed'
+      @log_format = LogFormat::ELAPSED
+    elsif form == 'prefix'
+      @log_format = LogFormat::PREFIX
+    elsif form == 'none'
+      @log_format = LogFormat::NONE
+    else
+      raise(ArgumentError, 'Unknown format: "{form}", choose "elapsed", "prefix" or "none"')
+    end
+
+    _set_log_it_ut_fn if %w[ut mock].include?(@logging_mode)
+  end
+
+  # --------------------
+  ## set the log_it function to call based on the current logging format
   #
-  #     # --------------------
-  #     ## set the log_it function to call based on the current logging format
-  #     #
-  #     # @return nil
-  #     def _set_log_it_fn
-  #         if @log_format == LogFormat::Elapsed:
-  #             @log_it = @log_it_ut_elapsed
-  #         elsif @log_format == LogFormat::PREFIX:
-  #             @log_it = @log_it_ut_prefix
-  #         elsif @log_format == LogFormat::NONE:
-  #             @log_it = @log_it_ut_none
-  #         else:  # pragma: no cover
-  #             print(f'BUG in _set_log_it_fn: unhandled log format {@log_format}')
-  #
-  #     # --------------------
+  # @return nil
+  def _set_log_it_ut_fn
+    if @log_format == LogFormat::ELAPSED
+      @log_it = method(:_log_it_ut_elapsed)
+    elsif @log_format == LogFormat::PREFIX
+      @log_it = method(:_log_it_ut_prefix)
+    elsif @log_format == LogFormat::NONE
+      @log_it = method(:_log_it_ut_none)
+    else
+      puts("BUG in _set_log_it_ut_fn: unhandled log format #{@log_format}")
+    end
+  end
+
+  # --------------------
   #     ## set max entries to allow in the queue before printing them
   #     #
   #     # @param value  (int) number of entries; default: 10
@@ -227,7 +218,7 @@ class Logger
   #     def set_max_entries(value):
   #         @runner_cfg.max_entries = value
   #         if @runner_cfg.max_entries <= 0:
-  #             raise Exception('max_entries must be greater than 0')  # pylint: disable=broad-exception-raised
+  #             raise(ArgumentError, 'max_entries must be greater than 0')
   #
   #     # --------------------
   #     ## set loop delay to check the queue
@@ -237,7 +228,7 @@ class Logger
   #     def set_loop_delay(loop_delay):
   #         @runner_cfg.loop_delay = loop_delay
   #         if @runner_cfg.loop_delay < 0.001:
-  #             raise Exception('loop_delay must be >= 0.001 seconds')  # pylint: disable=broad-exception-raised
+  #             raise(ArgumentError, 'loop_delay must be >= 0.001 seconds')
   #
   #         # print every loop_delay seconds even if less than max_entries are in the queue
   #         @runner_cfg.max_count = int(round(1 / @runner_cfg.loop_delay, 1))
@@ -249,7 +240,7 @@ class Logger
   # @return nil
   def set_max_dots(value)
     @max_dots = value
-    raise(Exception('max_dots must be greater than 0')) unless @max_dots.positive?
+    raise(ArgumentError, 'max_dots must be greater than 0') unless @max_dots.positive?
   end
 
   #     # === cleanup functions
@@ -272,88 +263,107 @@ class Logger
   #             @thread.join(5)
 
   # --------------------
-  ## do a save at this point
+  ## user can request a save at this point
   #
   # @return nil
   attr_reader :save
 
-  #     # === log modes
+  # === log modes
+
+  # --------------------
+  ## since it's normal mode, put the logging info on the queue.
   #
-  #     # --------------------
-  #     ## since it's normal mode, put the logging info on the queue.
-  #     #
-  #     # @param info  the line info
-  #     # @return nil
-  #     def _log_it_normal(info):
-  #         @queue.put(info)
+  # @param info  the line info
+  # @return nil
+  def _log_it_normal(info)
+    # @queue.put(info)
+    # TODO: temp
+    _save(info)
+  end
+
+  # --------------------
+  ## since it's ut mode and no prefixes, add the line to ut_lines
   #
-  #     # --------------------
-  #     ## since it's ut mode and no prefixes, add the line to ut_lines
-  #     #
-  #     # @param info  the line info
-  #     # @return nil
-  #     def _log_it_ut_none(info):
-  #         if info[3].nil? and info[4] == (nil,):
-  #             line = 'DTS'
-  #         elsif info[3] == '.' and info[4] == (nil,):
-  #             line = '.'
-  #         else:
-  #             line = ' '.join(map(str, info[4]))
-  #         self.ut_lines.append(line)
+  # @param info  the line info
+  # @return nil
+  def _log_it_ut_none(info)
+    if info[3].nil? && info[4] == [nil]
+      line = 'DTS'
+    elsif info[3] == '.' && info[4] == [nil]
+      line = '.'
+    else
+      line = info[4].join(' ')
+    end
+    @ut_lines.append(line)
+  end
+
+  # --------------------
+  ## since it's ut mode and prefix mode add the line with prefix to ut_lines
   #
-  #     # --------------------
-  #     ## since it's ut mode and prefix mode add the line with prefix to ut_lines
-  #     #
-  #     # @param info  the line info
-  #     # @return nil
-  #     def _log_it_ut_prefix(info):
-  #         prefix = info[3]
-  #         if prefix.nil? and info[4] == (nil,):
-  #             line = 'DTS'
-  #             self.ut_lines.append(f'{" ": <4} {line}')
-  #         elsif info[3] == '.' and info[4] == (nil,):
-  #             self.ut_lines.append('.')
-  #         elsif prefix.nil?:
-  #             line = ' '.join(map(str, info[4]))
-  #             self.ut_lines.append(line)
-  #         else:
-  #             line = ' '.join(map(str, info[4]))
-  #             self.ut_lines.append(f'{prefix: <4} {line}')
+  # @param info  the line info
+  # @return nil
+  def _log_it_ut_prefix(info)
+    prefix = info[3]
+    if prefix.nil? and info[4] == [nil]
+      line   = 'DTS'
+      prefix = ' '
+      @ut_lines.append(format('%-4s %s', prefix, line))
+    elsif info[3] == '.' and info[4] == [nil]
+      @ut_lines.append('.')
+    elsif prefix.nil? # raw line
+      line = info[4].join(' ')
+      @ut_lines.append(line)
+    else
+      line = info[4].join(' ')
+      @ut_lines.append(format('%-4s %s', prefix, line))
+    end
+  end
+
+  # --------------------
+  ## since it's ut mode and elapsed mode add the line with elapsed and prefix to ut_lines
   #
-  #     # --------------------
-  #     ## since it's ut mode and elapsed mode add the line with elapsed and prefix to ut_lines
-  #     #
-  #     # @param info  the line info
-  #     # @return nil
-  #     def _log_it_ut_elapsed(info):
-  #         dts = info[2]
-  #         elapsed = dts - @start_time
-  #         if elapsed >= 3600.0:
-  #             @start_time = dts
-  #             elapsed = 0
-  #         t_str = get_elapsed_str(elapsed)
+  # @param info  the line info
+  # @return nil
+  def _log_it_ut_elapsed(info)
+    dts = info[2]
+
+    elapsed = Time.at(dts - @start_time)
+    if elapsed.to_f >= 3600.0
+      @start_time = Time.now
+      elapsed     = 0.0
+    end
+    # elapsed = dts - @start_time
+    # if elapsed >= 3600.0
+    #   @start_time = dts
+    #   elapsed     = 0
+    # end
+    t_str = _get_elapsed_str(elapsed)
+
+    prefix = info[3]
+    if prefix.nil? and info[4] == [nil]
+      line   = 'DTS'
+      prefix = ' '
+      @ut_lines.append(format('%-4s %s', prefix, line))
+    elsif info[3] == '.' and info[4] == [nil]
+      @ut_lines.append('.')
+    elsif prefix.nil? # raw line
+      line = info[4].join(' ')
+      @ut_lines.append(line)
+    else
+      line = info[4].join(' ')
+      @ut_lines.append(format('%s %-4s %s', t_str, prefix, line))
+      # @ut_lines.append(f '{t_str} {prefix: <4} {line}')
+    end
+  end
+
+  # --------------------
+  ## since it's null mode, ignore the line
   #
-  #         prefix = info[3]
-  #         if prefix.nil? and info[4] == (nil,):
-  #             line = 'DTS'
-  #             self.ut_lines.append(f'{" ": <4} {line}')
-  #         elsif info[3] == '.' and info[4] == (nil,):
-  #             self.ut_lines.append('.')
-  #         elsif prefix.nil?:  # raw line
-  #             line = ' '.join(map(str, info[4]))
-  #             self.ut_lines.append(f'{line}')
-  #         else:
-  #             line = ' '.join(map(str, info[4]))
-  #             self.ut_lines.append(f'{t_str} {prefix: <4} {line}')
-  #
-  #     # --------------------
-  #     ## since it's null mode, ignore the line
-  #     #
-  #     # @param info  (ignored)
-  #     # @return nil
-  #     def _log_it_null(info):
-  #         # logging ignored
-  #         pass
+  # @param info  (ignored)
+  # @return nil
+  def _log_it_null(info)
+    # logging ignored
+  end
 
   # === log lines with prefixes and elapsed times
 
@@ -686,16 +696,16 @@ class Logger
         next
       end
 
-      #             # print with the prefix, but no elapsed time
+      #             # print with no prefix or elapsed time
       #             if @log_format == LogFormat::NONE:
-      #                 line = ' '.join(map(str, args))
+      #                 line = args.join(' ')
       #                 @fp.write(line)
       #                 @fp.write("\n")
       #                 continue
       #
       #             # print with the prefix, but no elapsed time
       #             if @log_format == LogFormat::PREFIX:
-      #                 line = ' '.join(map(str, args))
+      #                 line = args.join(' ')
       #                 if prefix.nil?:
       #                     msg = line
       #                 else:
