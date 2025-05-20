@@ -6,7 +6,7 @@ require_relative '../lib/rb_falcon_logger'
 
 # set the log mode if in CLI
 mode = nil
-if ARGV.empty?
+if ARGV.empty? || ARGV[0] == 'normal'
   mode = 'normal'
   log  = FalconLogger.new
 elsif ARGV[0] == 'null'
@@ -37,22 +37,18 @@ log.set_format(log_format)
 last_verbose = true
 log.set_verbose(last_verbose)
 
-# prefix  for prefixes, no elapsed time
-# elapsed for prefix and elapsed time
-# log.set_format('elapsed')
-
 # max entries in the queue when it is checked
-# log.set_max_entries(1)
+log.set_max_entries(1)
 
 # how often to check the queue
-# log.set_loop_delay(0.001)
+log.set_loop_delay(0.001)
 
 # cycles = int(self._num_lines / 31)
 # if cycles == 0:
 #   cycles = 1
 
 # # TODO: temp
-cycles = 1
+cycles = 2
 cycles.times do |i|
   log.set_verbose(last_verbose)
   puts("@@@@@@@@@ cycle #{i}: verbose: #{last_verbose} @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@")
@@ -110,31 +106,28 @@ cycles.times do |i|
   end
   log.line("after excp; val=#{val}")
 
-  # do a save
-  log.save
+  # uncomment to check dts values
+  # if last_verbose
+  #   log.start("#{i}:", 'start of dts values')
+  #   sleep(0.250)
+  #   log.line("#{i}:", 'start + 250ms')
+  #   sleep(0.123)
+  #   log.line("#{i}:", 'start + 373ms')
+  #   log.ut_start_time(Time.now - 3599)
+  #   log.line("#{i}:", 'time - 3599')
+  #   sleep(0.50)
+  #   log.line("#{i}:", 'time - 3599 + 0.500')
+  #   sleep(0.50)
+  #   log.line("#{i}:", 'time - 3599 + 1.000')
+  #   sleep(0.001)
+  #   log.line("#{i}:", 'time - 3599 + 1.001')
+  # end
 
-  #   # uncomment to check dts values
-  #   # if last_verbose
-  #   #   log.start("#{i}:", 'start of dts values')
-  #   #   sleep(0.250)
-  #   #   log.line("#{i}:", 'start + 250ms')
-  #   #   sleep(0.123)
-  #   #   log.line("#{i}:", 'start + 373ms')
-  #   #   log.ut_start_time(Time.now - 3599)
-  #   #   log.line("#{i}:", 'time - 3599')
-  #   #   sleep(0.50)
-  #   #   log.line("#{i}:", 'time - 3599 + 0.500')
-  #   #   sleep(0.50)
-  #   #   log.line("#{i}:", 'time - 3599 + 1.000')
-  #   #   sleep(0.001)
-  #   #   log.line("#{i}:", 'time - 3599 + 1.001')
-  #   # end
-  #
   #   # check if empty line works
   #   log.debug('before empty line')
   #   log.debug
   #   log.debug('after  empty line')
-  #
+
   # uncomment to test dots
   # log.set_max_dots(50)
   # log.line('before dots')
@@ -153,9 +146,12 @@ cycles.times do |i|
   #   log.dot
   # end
   # log.line('after dots1')
-  # # sleep(delay)
+  # sleep(delay)
   # log.line('after dots2')
 
+  # give the logger thread some CPU and write out any entries
+  sleep(0.250)
+  log.save
   last_verbose = !last_verbose
 end
 
@@ -169,3 +165,5 @@ elsif %w[null].include?(mode)
   # check there's nothing to print
   puts("@@@@@@@@@ #{mode}: number lines: #{log.ut_lines.length} (SHOULD BE 0)")
 end
+
+log.term

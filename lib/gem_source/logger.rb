@@ -2,8 +2,6 @@
 require 'json'
 
 # import atexit
-# import copy
-# import queue
 # import threading
 
 # -------------------
@@ -19,6 +17,30 @@ class FalconLogger
     PREFIX = 2
     ## logging format with no prefixes or elapsed time
     NONE = 3
+  end
+
+  ## configuration in for bg thread runner
+  class RunnerCfg
+    ## the maximum entries to hold in the queue before saving to the file
+    attr_accessor :max_entries
+    ## the maximum number of loops before the queue is emptied
+    attr_accessor :max_count
+    ## the delay between checking the queue for entries to save
+    attr_accessor :loop_delay
+
+    # -------------------
+    def initialize
+      @max_entries = 0
+      @max_count   = 0
+      @loop_delay  = 0.0
+    end
+
+    # -------------------
+    def copy_from(copy_obj)
+      @max_entries = copy_obj.max_entries
+      @max_count   = copy_obj.max_count
+      @loop_delay  = copy_obj.loop_delay
+    end
   end
 
   ## holds verbosity
@@ -71,16 +93,16 @@ class FalconLogger
     @max_dots = 25
 
     # === runner() related
-    #         ## configuration values used by runner()
-    #         @runner_cfg = nil
-    #         ## backup of runner_cfg
-    #         @backup_cfg = nil
-    #         ## the bg thread used to run
-    #         @thread = nil
-    #         ## the queue used
-    #         @queue = nil
-    #         ## flag to the thread to end the loop
-    #         @finished = false
+    ## configuration values used by runner()
+    @runner_cfg = nil
+    ## backup of runner_cfg
+    @backup_cfg = nil
+    ## the bg thread used to run
+    @thread = nil
+    ## the queue used
+    @queue = nil
+    ## flag to the thread to end the loop
+    @finished = false
 
     # === log_mode related
     if mode.nil? || mode == 'normal'
@@ -89,13 +111,13 @@ class FalconLogger
 
       # initialize destination file pointer
       @fp = $stdout
-      # if @path.nil?
-      #     @fp = sys.stdout
-      # else
-      #     @fp = open(@path, 'w', encoding='UTF-8')  # pylint: disable=consider-using-with
-      #
-      # @init_cfg(max_entries, loop_delay)
-      # @init_thread()
+      if @path.nil?
+        @fp = $stdout
+      else
+        # @fp = open(@path, 'w', encoding='UTF-8')  # pylint: disable=consider-using-with
+      end
+      _init_cfg(max_entries, loop_delay)
+      _init_thread
     elsif %w[ut mock].include?(mode)
       _set_log_it_ut_fn
     elsif mode == 'null'
@@ -109,41 +131,35 @@ class FalconLogger
     # atexit.register(self.term)
   end
 
-  #     # --------------------
-  #     ## initialize the configuration variables for the loop
-  #     #
-  #     # @param max_entries   the max number of entries in the queue
-  #     # @param loop_delay    how long to wait between checks of the queue
-  #     # @return nil
-  #     def _init_cfg(max_entries, loop_delay):
-  #         @dataclass
-  #         class RunnerCfg:
-  #             ## the maximum entries to hold in the queue before saving to the file
-  #             max_entries: int
-  #             ## the maximum number of loops before the queue is emptied
-  #             max_count: int
-  #             ## the delay between checking the queue for entries to save
-  #             loop_delay: float
+  # --------------------
+  ## initialize the configuration variables for the loop
   #
-  #         @runner_cfg = RunnerCfg(0, 0, 0.0)
-  #         self.set_max_entries(max_entries)
-  #         self.set_loop_delay(loop_delay)
-  #         @backup_cfg = copy.deepcopy(@runner_cfg)
+  # @param max_entries   the max number of entries in the queue
+  # @param loop_delay    how long to wait between checks of the queue
+  # @return nil
+  def _init_cfg(max_entries, loop_delay)
+    @runner_cfg = RunnerCfg.new
+    set_max_entries(max_entries)
+    set_loop_delay(loop_delay)
+    @backup_cfg = RunnerCfg.new
+    @backup_cfg.copy_from(@runner_cfg)
+  end
+
+  # --------------------
+  ## initialize and start the thread
   #
-  #     # --------------------
-  #     ## initialize and start the thread
-  #     #
-  #     # @return nil
-  #     def _init_thread
-  #         @queue = queue.Queue()
-  #         @finished = false
-  #
-  #         @thread = threading.Thread(target=@runner)
-  #         @thread.daemon = true
-  #         @thread.start()
-  #
-  #         # wait for thread to start
-  #         time.sleep(0.1)
+  # @return nil
+  def _init_thread
+    @queue    = Queue.new
+    @finished = false
+
+    @thread = Thread.new do
+      _runner
+    end
+
+    # wait for thread to start
+    sleep(0.100)
+  end
 
   # --------------------
   ## UT only; clears ut_lines
@@ -211,27 +227,27 @@ class FalconLogger
   end
 
   # --------------------
-  #     ## set max entries to allow in the queue before printing them
-  #     #
-  #     # @param value  (int) number of entries; default: 10
-  #     # @return nil
-  #     def set_max_entries(value):
-  #         @runner_cfg.max_entries = value
-  #         if @runner_cfg.max_entries <= 0:
-  #             raise(ArgumentError, 'max_entries must be greater than 0')
+  ## set max entries to allow in the queue before printing them
   #
-  #     # --------------------
-  #     ## set loop delay to check the queue
-  #     #
-  #     # @param loop_delay (float) number of seconds; default: 0.250
-  #     # @return nil
-  #     def set_loop_delay(loop_delay):
-  #         @runner_cfg.loop_delay = loop_delay
-  #         if @runner_cfg.loop_delay < 0.001:
-  #             raise(ArgumentError, 'loop_delay must be >= 0.001 seconds')
+  # @param value  (int) number of entries; default: 10
+  # @return nil
+  def set_max_entries(value)
+    @runner_cfg.max_entries = value
+    raise(ArgumentError, 'max_entries must be greater than 0') if @runner_cfg.max_entries <= 0
+  end
+
+  # --------------------
+  ## set loop delay to check the queue
   #
-  #         # print every loop_delay seconds even if less than max_entries are in the queue
-  #         @runner_cfg.max_count = int(round(1 / @runner_cfg.loop_delay, 1))
+  # @param loop_delay (float) number of seconds; default: 0.250
+  # @return nil
+  def set_loop_delay(loop_delay)
+    @runner_cfg.loop_delay = loop_delay
+    raise(ArgumentError, 'loop_delay must be >= 0.001 seconds') if @runner_cfg.loop_delay < 0.001
+
+    # print every loop_delay seconds even if less than max_entries are in the queue
+    @runner_cfg.max_count = (1 / @runner_cfg.loop_delay).round(1).to_i
+  end
 
   # --------------------
   ## set how many dots to print on one line before printing a newline
@@ -243,24 +259,23 @@ class FalconLogger
     raise(ArgumentError, 'max_dots must be greater than 0') unless @max_dots.positive?
   end
 
-  #     # === cleanup functions
+  # === cleanup functions
+
+  # --------------------
+  ## terminate
+  # stop the thread, save any remaining line in the internal queue
   #
-  #     # --------------------
-  #     ## terminate
-  #     # stop the thread, save any remaining line in the internal queue
-  #     #
-  #     # @return nil
-  #     def term
-  #         try:
-  #             # since this will be called during atexit() handling,
-  #             # stdout and/or file can be closed. Protect against this case.
-  #             @save()
-  #         except Exception:  # pylint: disable=broad-exception-caught
-  #             pass
-  #         @finished = true
-  #         if @thread is not nil and @thread.is_alive():  # pragma: no cover
-  #             # coverage: always taken in tests
-  #             @thread.join(5)
+  # @return nil
+  def term
+    # try
+    # since this will be called during atexit() handling,
+    # stdout and/or file can be closed. Protect against this case.
+    _save
+    #  except Exception:  # pylint: disable=broad-exception-caught
+    #      pass
+    @finished = true
+    @thread.join(5.0) if !@thread.nil? && @thread.alive?
+  end
 
   # --------------------
   ## user can request a save at this point
@@ -276,9 +291,7 @@ class FalconLogger
   # @param info  the line info
   # @return nil
   def _log_it_normal(info)
-    # @queue.put(info)
-    # TODO: temp
-    _save(info)
+    @queue.push(info)
   end
 
   # --------------------
@@ -332,12 +345,7 @@ class FalconLogger
       @start_time = Time.now
       elapsed     = 0.0
     end
-    # elapsed = dts - @start_time
-    # if elapsed >= 3600.0
-    #   @start_time = dts
-    #   elapsed     = 0
-    # end
-    t_str = _get_elapsed_str(elapsed)
+    t_str   = _get_elapsed_str(elapsed)
 
     prefix = info[3]
     if prefix.nil? and info[4] == [nil]
@@ -352,7 +360,6 @@ class FalconLogger
     else
       line = info[4].join(' ')
       @ut_lines.append(format('%s %-4s %s', t_str, prefix, line))
-      # @ut_lines.append(f '{t_str} {prefix: <4} {line}')
     end
   end
 
@@ -598,7 +605,7 @@ class FalconLogger
   end
 
   # -------------------
-  ## write an "err" line with the given message
+  ## write a "err" line with the given message
   #
   # @param args  the message to log
   # @return nil
@@ -637,30 +644,23 @@ class FalconLogger
   # -------------------
   ## write the given line to stdout
   #
-  # @param tuple  set of data to print
   # @return nil
-  def _save(tuple)
-    #     # --------------------
-    #     ## save any entries in the queue to the file
-    #     #
-    #     # @return nil
-    #     def _save
-    #         # if stdout or file is none/closed then nothing to do
-    #         if @fp.nil?:  # pragma: no cover
-    #             # coverage: can not be replicated
-    #             # probably redundant to finish but do it anyway
-    #             @finished = true
-    #             return
+  def _save
+    # if stdout or file is none/closed then nothing to do
+    # if @fp.nil?:  # pragma: no cover
+    #    # coverage: can not be replicated
+    #    # probably redundant to finish but do it anyway
+    #    @finished = true
+    #    return
 
-    #         count = @queue.qsize()
-    count = 1
+    count = @queue.size
     while count.positive?
       # in some closing/race conditions, the file may be closed in the middle of a loop
       # note this can be applied to stdout as well.
       break if @fp.closed?
 
-      # tuple = @queue.get_nowait()
-      # (always_print, verbose, dts, prefix, args)
+      # get the next tuple: (always_print, verbose, dts, prefix, args)
+      tuple        = @queue.pop
       always_print = tuple[0]
       verbose      = tuple[1]
       dts          = tuple[2]
@@ -686,7 +686,7 @@ class FalconLogger
       if @dots != 0
         @dots = 0
         @fp.write("\n")
-        # @runner_cfg = copy.deepcopy(@backup_cfg)
+        @runner_cfg.copy_from(@backup_cfg)
       end
 
       # print the full DTS requested by the user
@@ -696,40 +696,43 @@ class FalconLogger
         next
       end
 
-      #             # print with no prefix or elapsed time
-      #             if @log_format == LogFormat::NONE:
-      #                 line = args.join(' ')
-      #                 @fp.write(line)
-      #                 @fp.write("\n")
-      #                 continue
-      #
-      #             # print with the prefix, but no elapsed time
-      #             if @log_format == LogFormat::PREFIX:
-      #                 line = args.join(' ')
-      #                 if prefix.nil?:
-      #                     msg = line
-      #                 else:
-      #                     msg = f'{prefix:<4} {line}'
-      #                 @fp.write(msg)
-      #                 @fp.write("\n")
-      #                 continue
-      #
+      # print with no prefix or elapsed time
+      if @log_format == LogFormat::NONE
+        line = args.join(' ')
+        @fp.write(line)
+        @fp.write("\n")
+        next
+      end
+
+      # print with the prefix, but no elapsed time
+      if @log_format == LogFormat::PREFIX
+        line = args.join(' ')
+        if prefix.nil?
+          msg = line
+        else
+          msg = format('%-4s %s', prefix, line)
+        end
+        @fp.write(msg)
+        @fp.write("\n")
+        next
+      end
 
       # at this point, mode is LogFormat.ELAPSED
 
-      # print prefix and elapsed time
-      line = args.join(' ')
-
       # approximately once an hour, restart the time period
       elapsed = Time.at(dts - @start_time)
-      if elapsed.to_f >= 3600.0
+      if elapsed.to_f > 3600.0
         # rare, so okay to call fn
         _handle_full_dts(dts)
         @start_time = Time.now
 
         # recalc the elapsed time, should be 0
-        elapsed = Time.at(dts - @start_time)
+        # add the small value for round-off issues
+        elapsed = Time.at(dts - @start_time + 0.0001)
       end
+
+      # print prefix and elapsed time
+      line = args.join(' ')
 
       # log the line
       if prefix.nil?
@@ -762,10 +765,10 @@ class FalconLogger
   def _handle_dots
     if @dots.zero?
       # save delay and count
-      # @backup_cfg             = copy.deepcopy(@runner_cfg)
-      # @runner_cfg.loop_delay  = 0.100
-      # @runner_cfg.max_entries = 1
-      # @runner_cfg.max_count   = 1
+      @backup_cfg.copy_from(@runner_cfg)
+      @runner_cfg.loop_delay  = 0.100
+      @runner_cfg.max_entries = 1
+      @runner_cfg.max_count   = 1
     end
 
     if @dots >= @max_dots
@@ -801,38 +804,42 @@ class FalconLogger
     elapsed.strftime('%2M:%2S.%3N')
   end
 
+  # --------------------
+  ## the thread runner
+  # wakes periodically to check if the queue has max_entries or more in it
+  # if so, the lines are written to the file
+  # if not, it sleeps
   #
-  #     # --------------------
-  #     ## the thread runner
-  #     # wakes periodically to check if the queue has max_entries or more in it
-  #     # if so, the lines are written to the file
-  #     # if not, it sleeps
-  #     #
-  #     # @return nil
-  #     def _runner
-  #         # wrap with try/except for catching ctrl-c
-  #         # usually fails in sleep() so may not call finally clause
-  #         try:
-  #             count = 0
-  #             while not @finished:
-  #                 # sleep until:
-  #                 #  - there are enough entries in the queue
-  #                 #  - the max delay is reached
-  #                 if @queue.qsize() < @runner_cfg.max_entries and count < @runner_cfg.max_count:
-  #                     count += 1
-  #                     time.sleep(@runner_cfg.loop_delay)
-  #                     continue
-  #
-  #                 # write out all the current entries
-  #                 count = 0
-  #                 @save()
-  #         finally:
-  #             # save any remaining entries
-  #             @save()
-  #
-  #             # close the file if necessary
-  #             if @path and @fp is not nil:  # pragma: no cover
-  #                 # coverage: can't be replicated in UTs
-  #                 @fp.close()
-  #                 @fp = nil
+  # @return nil
+  def _runner
+    # wrap with try/except for catching ctrl-c
+    # usually fails in sleep() so may not call finally clause
+    # begin
+    count = 0
+    until @finished
+      # sleep until:
+      #  - there are enough entries in the queue
+      #  - the max delay is reached
+      if @queue.size < @runner_cfg.max_entries && count < @runner_cfg.max_count
+        count += 1
+        sleep(@runner_cfg.loop_delay)
+        next
+      end
+
+      # write out all the current entries
+      count = 0
+      _save
+    end
+    # finally:
+
+    # save any remaining entries
+    _save
+
+    #     # close the file if necessary
+    #     if @path and @fp is not nil:  # pragma: no cover
+    #         # coverage: can't be replicated in UTs
+    #         @fp.close()
+    #         @fp = nil
+    #     end
+  end
 end
