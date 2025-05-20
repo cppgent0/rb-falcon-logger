@@ -1,8 +1,8 @@
 {
   "ubuntu": {
     "Ubuntu 24.04 noble, Ruby 3.2.3": {
-      "num_runs": 335,
-      "run_date": "2025-05-19"
+      "num_runs": 360,
+      "run_date": "2025-05-20"
     }
   },
   "win": {},

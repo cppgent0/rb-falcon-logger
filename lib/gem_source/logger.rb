@@ -58,7 +58,7 @@ class FalconLogger
   #                      nil or "normal": (default) log all lines as set by configuration, format, etc.
   #                      "ut" or "mock": for UT purposes, saves lines in ut_lines array
   #                      "null": do no logging; see verbosity for an alternative
-  def initialize(path = nil,
+  def initialize(path: nil,
                  max_entries: 10,
                  loop_delay: 0.250,
                  mode: nil)
@@ -114,7 +114,7 @@ class FalconLogger
       if @path.nil?
         @fp = $stdout
       else
-        # @fp = open(@path, 'w', encoding='UTF-8')  # pylint: disable=consider-using-with
+        @fp = File.open(@path, 'w', encoding: 'UTF-8')
       end
       _init_cfg(max_entries, loop_delay)
       _init_thread
@@ -127,8 +127,11 @@ class FalconLogger
     end
 
     # try ensure at least one save() and thread cleanup is done
-    ## term(), see below
-    # atexit.register(self.term)
+    at_exit do
+      # uncomment to debug
+      # puts('in at_exit:')
+      term
+    end
   end
 
   # --------------------
@@ -267,14 +270,16 @@ class FalconLogger
   #
   # @return nil
   def term
-    # try
-    # since this will be called during atexit() handling,
-    # stdout and/or file can be closed. Protect against this case.
-    _save
-    #  except Exception:  # pylint: disable=broad-exception-caught
-    #      pass
+    begin
+      # since this will be called during atexit() handling,
+      # stdout and/or file can be closed. Protect against this case.
+      _save
+    rescue Exception
+      # nothing to do
+    end
+
     @finished = true
-    @thread.join(5.0) if !@thread.nil? && @thread.alive?
+    @thread.join(5.0) unless @thread.nil? || !@thread.alive?
   end
 
   # --------------------
@@ -317,11 +322,11 @@ class FalconLogger
   # @return nil
   def _log_it_ut_prefix(info)
     prefix = info[3]
-    if prefix.nil? and info[4] == [nil]
+    if prefix.nil? && info[4] == [nil]
       line   = 'DTS'
       prefix = ' '
       @ut_lines.append(format('%-4s %s', prefix, line))
-    elsif info[3] == '.' and info[4] == [nil]
+    elsif info[3] == '.' && info[4] == [nil]
       @ut_lines.append('.')
     elsif prefix.nil? # raw line
       line = info[4].join(' ')
@@ -348,11 +353,11 @@ class FalconLogger
     t_str   = _get_elapsed_str(elapsed)
 
     prefix = info[3]
-    if prefix.nil? and info[4] == [nil]
+    if prefix.nil? && info[4] == [nil]
       line   = 'DTS'
       prefix = ' '
       @ut_lines.append(format('%-4s %s', prefix, line))
-    elsif info[3] == '.' and info[4] == [nil]
+    elsif info[3] == '.' && info[4] == [nil]
       @ut_lines.append('.')
     elsif prefix.nil? # raw line
       line = info[4].join(' ')
@@ -812,9 +817,6 @@ class FalconLogger
   #
   # @return nil
   def _runner
-    # wrap with try/except for catching ctrl-c
-    # usually fails in sleep() so may not call finally clause
-    # begin
     count = 0
     until @finished
       # sleep until:
@@ -830,16 +832,16 @@ class FalconLogger
       count = 0
       _save
     end
-    # finally:
-
+  rescue Interrupt # handle ctrl-c
+    # nothing to do
+  ensure
     # save any remaining entries
     _save
 
-    #     # close the file if necessary
-    #     if @path and @fp is not nil:  # pragma: no cover
-    #         # coverage: can't be replicated in UTs
-    #         @fp.close()
-    #         @fp = nil
-    #     end
+    # close the file if necessary
+    if @path && !@fp.nil?
+      @fp.close
+      @fp = nil
+    end
   end
 end
