@@ -18,12 +18,12 @@
 #         pth.init()
 #
 #     # -------------------
-#     def setUp(self):
+#     def setUp
 #         print('')
 #         log_path = os.path.join('out', 'ver', 'ver.log')
 #
 #     # -------------------
-#     def tearDown(self):
+#     def tearDown
 #         pass
 #
 #     # --------------------
@@ -32,7 +32,7 @@
 #         pth.term()
 #
 #     # --------------------
-#     def test_tp010_format_none(self):  # pylint: disable=too-many-statements
+#     def test_tp010_format_none
 #         pth.proto.protocol('tp-010', 'ut mode with elapsed')
 #
 # verify ut mode with elapsed format generates appropriate UT lines')
@@ -42,7 +42,7 @@
 #         log.set_verbose(True)
 #
 #         i = 0
-#         log.start(f'{i}:', 'start')
+#         log.start("#{i}:", 'start')
 #         log.line('line')
 #         log.highlight('highlight')
 #         log.ok('ok')
@@ -60,11 +60,11 @@
 #         log.num_output(lines)
 #
 #         # condition checks lines
-#         log.check(True, 'check true')
-#         log.check(False, 'check false')
+#         log.check(true, 'check true')
+#         log.check(false, 'check false')
 #         lines = ['check_all (line 1)', 'check_all (line 2)']
-#         log.check_all(True, 'check_all true title', lines)
-#         log.check_all(False, 'check_all false title', lines)
+#         log.check_all(true, 'check_all true title', lines)
+#         log.check_all(false, 'check_all false title', lines)
 #
 #         # json
 #         info = {
@@ -80,9 +80,9 @@
 #             log.exception(excp)
 #
 #         # hex
-#         val = '\x12\x13\x14'
+#         val = "\x12\x13\x14"
 #         log.hex(val, 'hex 3 bytes')
-#         val = '\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0A\x0B\x0C\x0D\x0E\x0F\x10\x11\x12'
+#         val = "\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0A\x0B\x0C\x0D\x0E\x0F\x10\x11\x12"
 #         log.hex(val, 'hex 18 bytes')
 #         val = 'abcd'
 #         log.hex(val, 'str 4 chars')
@@ -91,7 +91,7 @@
 #         log.hex(val, 'bytes 5 ints')
 #
 #         # dts
-#         log.full_dts()
+#         log.full_dts
 #         log.dot()
 #
 #         # standard
@@ -102,7 +102,7 @@
 #         log.critical('critical')
 #
 #         # ensure does not fail, if these are called
-#         log.save()
+#         log.save
 #         log.term
 #
 #         # ensure log is empty
@@ -135,10 +135,10 @@
 #         grp = 14
 #         assert_equal("00:00.000 OK   check true', log.ut_lines[grp + 0])
 #         assert_equal("00:00.000 ERR  check false', log.ut_lines[grp + 1])
-#         assert_equal("00:00.000 OK   check_all true title: True', log.ut_lines[grp + 2])
+#         assert_equal("00:00.000 OK   check_all true title: true', log.ut_lines[grp + 2])
 #         assert_equal("00:00.000 OK      - check_all (line 1)', log.ut_lines[grp + 3])
 #         assert_equal("00:00.000 OK      - check_all (line 2)', log.ut_lines[grp + 4])
-#         assert_equal("00:00.000 ERR  check_all false title: False', log.ut_lines[grp + 5])
+#         assert_equal("00:00.000 ERR  check_all false title: false', log.ut_lines[grp + 5])
 #         assert_equal("00:00.000 ERR     - check_all (line 1)', log.ut_lines[grp + 6])
 #         assert_equal("00:00.000 ERR     - check_all (line 2)', log.ut_lines[grp + 7])
 #
@@ -181,12 +181,12 @@
 #         assert_equal("00:00.000 CRIT critical', log.ut_lines[grp + 4])
 #
 #     # --------------------
-#     def _cleanup(self):
+#     def _cleanup
 #         if File.exist?(log_path):
 #             os.remove(log_path)
 #
 #     # --------------------
-#     def _readlog(self):
+#     def _readlog
 #         with open(log_path, 'r', encoding='utf-8') as fp:
 #             lines = fp.readlines()
 #         return lines

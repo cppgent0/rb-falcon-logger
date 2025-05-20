@@ -19,12 +19,12 @@
 #         pth.init()
 #
 #     # -------------------
-#     def setUp(self):
+#     def setUp
 #         print('')
 #         log_path = os.path.join('out', 'ver', 'ver.log')
 #
 #     # -------------------
-#     def tearDown(self):
+#     def tearDown
 #         pass
 #
 #     # --------------------
@@ -33,7 +33,7 @@
 #         pth.term()
 #
 #     # --------------------
-#     def test_tp016_0format_none(self):  # pylint: disable=too-many-statements
+#     def test_tp016_0format_none
 #         pth.proto.protocol('tp-016', 'ut mode with elapsed timing of DTS reported')
 #
 # verify ut mode with elapsed format generates correct elapsed times')
@@ -69,7 +69,7 @@
 #         assert_equal("00:00.000 DBG  dbg', log.ut_lines[lineno])
 #
 #     # --------------------
-#     def test_tp016_1normal(self):  # pylint: disable=too-many-statements
+#     def test_tp016_1normal
 # verify normal mode with elapsed format generates correct elapsed times')
 #         helper_cleanup
 #         log = FalconLogger.new(log_path, max_entries=1, mode='normal')
@@ -91,7 +91,7 @@
 #         log._start_time = log._start_time - 3600.0  # pylint: disable=protected-access
 #         log.dbg('dbg')
 #
-#         log.save()
+#         log.save
 #         log.term
 #
 #         lines = helper_readlog
@@ -109,12 +109,12 @@
 #         assert_equal("00:00.000 DBG  dbg\n", lines[6])
 #
 #     # --------------------
-#     def _cleanup(self):
+#     def _cleanup
 #         if File.exist?(log_path):
 #             os.remove(log_path)
 #
 #     # --------------------
-#     def _readlog(self):
+#     def _readlog
 #         with open(log_path, 'r', encoding='utf-8') as fp:
 #             lines = fp.readlines()
 #         return lines

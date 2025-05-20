@@ -18,12 +18,12 @@
 #         pth.init()
 #
 #     # -------------------
-#     def setUp(self):
+#     def setUp
 #         print('')
 #         log_path = os.path.join('out', 'ver', 'ver.log')
 #
 #     # -------------------
-#     def tearDown(self):
+#     def tearDown
 #         pass
 #
 #     # --------------------
@@ -32,7 +32,7 @@
 #         pth.term()
 #
 #     # --------------------
-#     def test_tp020_invalid_params(self):
+#     def test_tp020_invalid_params
 #         pth.proto.protocol('tp-020', 'invalid params')
 #
 # verify max_entries must be greater than 0')
@@ -88,12 +88,12 @@
 #         assert(excp_raised)
 #
 #     # --------------------
-#     def _cleanup(self):
+#     def _cleanup
 #         if File.exist?(log_path):
 #             os.remove(log_path)
 #
 #     # --------------------
-#     def _readlog(self):
+#     def _readlog
 #         with open(log_path, 'r', encoding='utf-8') as fp:
 #             lines = fp.readlines()
 #         return lines

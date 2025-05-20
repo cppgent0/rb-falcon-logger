@@ -1,47 +1,11 @@
-# import os
-# import time
-# import unittest
-#
-# from medver_pytest import pth
-#
-# from tools import loader
-#
-# loader.loader_init()
-#
-# from src.falcon_logger import FalconLogger  # pylint: disable=wrong-import-position # noqa: E402
-#
-
 # frozen_string_literal: true
 require 'minitest/autorun'
 require_relative 'test_helper'
 
 ###
-# test of Logger as an example ut file
+# tp-001: basic calls
 class Tp001Basic < Minitest::Test
   include TestHelper
-
-  # # -------------------
-  # class TestTp001Basic(unittest.TestCase):
-  #     # --------------------
-  #     @classmethod
-  #     def setUpClass(cls):
-  #         pth.init()
-  #
-  #     # -------------------
-  #     def setUp(self):
-  #         print('')
-  #         log_path = os.path.join('out', 'ver', 'ver.log')
-  #
-  #     # -------------------
-  #     def tearDown(self):
-  #         pass
-  #
-  #     # --------------------
-  #     @classmethod
-  #     def tearDownClass(cls):
-  #         pth.term()
-
-  # === tp-001: basic calls
 
   # --------------------
   def test_tp001_basic

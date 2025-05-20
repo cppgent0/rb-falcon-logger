@@ -19,12 +19,12 @@
 #         pth.init()
 #
 #     # -------------------
-#     def setUp(self):
+#     def setUp
 #         print('')
 #         log_path = os.path.join('out', 'ver', 'ver.log')
 #
 #     # -------------------
-#     def tearDown(self):
+#     def tearDown
 #         pass
 #
 #     # --------------------
@@ -33,7 +33,7 @@
 #         pth.term()
 #
 #     # --------------------
-#     def test_tp018_dot(self):
+#     def test_tp018_dot
 #         pth.proto.protocol('tp-018', 'dot')
 #
 # verify dot behaviors')
@@ -50,7 +50,7 @@
 #         log.dot()
 #         log.start('end')
 #
-#         log.save()  # redundant; only for coverage
+#         log.save  # redundant; only for coverage
 #         log.term
 #
 #         lines = helper_readlog
@@ -80,7 +80,7 @@
 #         log.start('end')
 #         end = time.time()
 #
-#         log.save()  # redundant; only for coverage
+#         log.save  # redundant; only for coverage
 #         log.term
 #
 #         lines = helper_readlog
@@ -90,12 +90,12 @@
 #         pth.ver.verify_lt(elapsed, 0.000100)
 #
 #     # --------------------
-#     def _cleanup(self):
+#     def _cleanup
 #         if File.exist?(log_path):
 #             os.remove(log_path)
 #
 #     # --------------------
-#     def _readlog(self):
+#     def _readlog
 #         with open(log_path, 'r', encoding='utf-8') as fp:
 #             lines = fp.readlines()
 #         return lines

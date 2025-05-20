@@ -18,12 +18,12 @@
 #         pth.init()
 #
 #     # -------------------
-#     def setUp(self):
+#     def setUp
 #         print('')
 #         log_path = os.path.join('out', 'ver', 'ver.log')
 #
 #     # -------------------
-#     def tearDown(self):
+#     def tearDown
 #         pass
 #
 #     # --------------------
@@ -32,7 +32,7 @@
 #         pth.term()
 #
 #     # --------------------
-#     def test_tp005_standard(self):
+#     def test_tp005_standard
 #         pth.proto.protocol('tp-005', 'standard calls')
 #
 # verify all standard logger functions')
@@ -56,12 +56,12 @@
 #         assert_equal("00:00.000 CRIT critical\n", lines[5])
 #
 #     # --------------------
-#     def _cleanup(self):
+#     def _cleanup
 #         if File.exist?(log_path):
 #             os.remove(log_path)
 #
 #     # --------------------
-#     def _readlog(self):
+#     def _readlog
 #         with open(log_path, 'r', encoding='utf-8') as fp:
 #             lines = fp.readlines()
 #         return lines
