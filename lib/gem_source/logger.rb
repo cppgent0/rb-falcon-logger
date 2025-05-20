@@ -86,7 +86,9 @@ class FalconLogger
     @log_format = LogFormat::ELAPSED
     ## holds the last time a full DTS was written to the log;
     # printed at the beginning and once per hour
-    @start_time = Time.now
+    # TODO: delete
+    # @start_time = Time.now
+    @start_time = Time.at(0.0)
     ## current number of dots printed
     @dots = 0
     ## max number of dots to display
@@ -305,6 +307,8 @@ class FalconLogger
   # @param info  the line info
   # @return nil
   def _log_it_ut_none(info)
+    return unless info[0] || info[1] # always_print or verbose
+
     if info[3].nil? && info[4] == [nil]
       line = 'DTS'
     elsif info[3] == '.' && info[4] == [nil]
@@ -321,6 +325,8 @@ class FalconLogger
   # @param info  the line info
   # @return nil
   def _log_it_ut_prefix(info)
+    return unless info[0] || info[1] # always_print or verbose
+
     prefix = info[3]
     if prefix.nil? && info[4] == [nil]
       line   = 'DTS'
@@ -343,6 +349,8 @@ class FalconLogger
   # @param info  the line info
   # @return nil
   def _log_it_ut_elapsed(info)
+    return unless info[0] || info[1] # always_print or verbose
+
     dts = info[2]
 
     elapsed = Time.at(dts - @start_time)
@@ -728,12 +736,12 @@ class FalconLogger
       elapsed = Time.at(dts - @start_time)
       if elapsed.to_f > 3600.0
         # rare, so okay to call fn
+        # display the time at the moment the log line was saved
         _handle_full_dts(dts)
-        @start_time = Time.now
 
         # recalc the elapsed time, should be 0
         # add the small value for round-off issues
-        elapsed = Time.at(dts - @start_time + 0.0001)
+        elapsed = Time.at(dts - @start_time) #  + 0.0001)
       end
 
       # print prefix and elapsed time
@@ -806,6 +814,7 @@ class FalconLogger
   # @param elapsed   the elapsed time to format
   # @return the string ("MM.SS.nnn")
   def _get_elapsed_str(elapsed)
+    elapsed = Time.at(elapsed) if elapsed.is_a?(Float)
     elapsed.strftime('%2M:%2S.%3N')
   end
 
