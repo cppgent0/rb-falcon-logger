@@ -40,7 +40,7 @@
 #         helper_cleanup
 #         log = FalconLogger.new(path: log_path)
 #         log.set_format('elapsed')
-#         log.set_verbose(True)
+#         log.set_verbose(true)
 #         log.set_max_dots(3)
 #         log.start('start')
 #         log.dot()
@@ -63,7 +63,7 @@
 #
 #         log = FalconLogger.new(path: log_path)
 #         log.set_format('elapsed')
-#         log.set_verbose(True)
+#         log.set_verbose(true)
 #         log.set_max_dots(3)
 #         start = time.time()
 #         log.start('start')

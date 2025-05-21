@@ -40,7 +40,7 @@
 #         helper_cleanup
 #         log = FalconLogger.new(log_path, mode='ut')
 #         log.set_format('elapsed')
-#         log.set_verbose(True)
+#         log.set_verbose(true)
 #
 #         lineno = 0
 #         log.ok('ok')
@@ -74,7 +74,7 @@
 #         helper_cleanup
 #         log = FalconLogger.new(log_path, max_entries=1, mode='normal')
 #         log.set_format('elapsed')
-#         log.set_verbose(True)
+#         log.set_verbose(true)
 #
 #         log.ok('ok')
 #         sleep(0.025)

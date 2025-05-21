@@ -14,6 +14,7 @@ class Tp003Prefix < Minitest::Test
     helper_cleanup
     log = FalconLogger.new(path: log_path)
     log.set_format('prefix')
+
     i = 0
     log.start("#{i}:", 'start')
     log.line("#{i}:", 'line')

@@ -39,7 +39,7 @@
 #         helper_cleanup
 #         log = FalconLogger.new(log_path, mode='null')
 #         log.set_format('elapsed')
-#         log.set_verbose(True)
+#         log.set_verbose(true)
 #
 #         i = 0
 #         log.start("#{i}:", 'start')
