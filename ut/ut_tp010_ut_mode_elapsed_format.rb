@@ -15,6 +15,8 @@ class Tp010UtModeElapsed < Minitest::Test
     log.set_format('elapsed')
     log.set_verbose(true)
 
+    log.ut_clear # not needed, used for coverage only
+
     i = 0
     log.start("#{i}:", 'start')
     log.line('line')
@@ -25,6 +27,9 @@ class Tp010UtModeElapsed < Minitest::Test
     log.bug('bug')
     log.dbg('dbg')
     log.raw('raw', 'line')
+
+    # reset time to ensure dts is 00:00.000
+    log.ut_start_time(Time.now)
 
     # enumerated lines
     log.output(nil, 'output (line none)')
@@ -54,8 +59,11 @@ class Tp010UtModeElapsed < Minitest::Test
       log.exception(e, max_lines: 1)
     end
 
+    # reset time to ensure dts is 00:00.000
+    log.ut_start_time(Time.now)
+
     # hex
-    val = "\x12\x13\x14"
+    val = [0x12, 0x13, 0x14]
     log.hex(val, 'hex 3 bytes')
     val = "\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0A\x0B\x0C\x0D\x0E\x0F\x10\x11\x12"
     log.hex(val, 'hex 18 bytes')

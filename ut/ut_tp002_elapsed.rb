@@ -13,6 +13,7 @@ class Tp002Elapsed < Minitest::Test
     helper_cleanup
     log = FalconLogger.new(path: log_path)
     log.set_format('elapsed')
+    log.set_verbose(true)
 
     i = 0
     log.start("#{i}:", 'start')
@@ -45,6 +46,9 @@ class Tp002Elapsed < Minitest::Test
     }
     log.json(info, "#{i}:", 'json', 'list')
 
+    info = '{ "key2": ["val2"] }'
+    log.json(info, "#{i}:", 'json', 'string')
+
     # excp
     val = 5
     begin
@@ -54,7 +58,7 @@ class Tp002Elapsed < Minitest::Test
     end
 
     # hex
-    val = "\x12\x13\x14"
+    val = [0x12, 0x13, 0x14]
     log.hex(val, "#{i}:", 'hex 3 bytes')
     val = "\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0A\x0B\x0C\x0D\x0E\x0F\x10\x11\x12"
     log.hex(val, "#{i}:", 'hex 18 bytes')
@@ -70,7 +74,7 @@ class Tp002Elapsed < Minitest::Test
     log.term
 
     lines = helper_readlog
-    assert_equal(42, lines.length)
+    assert_equal(48, lines.length)
     grp = 0
     # e.g.                   DTS  2025/05/11 13:25:47.965
     assert_match(/\s+DTS  \d\d\d\d\/\d\d\/\d\d \d\d:\d\d:\d\d\.\d\d\d/, lines[grp + 0])
@@ -112,14 +116,21 @@ class Tp002Elapsed < Minitest::Test
     assert_equal("00:00.000  >     ]\n", lines[grp + 4])
     assert_equal("00:00.000  >   }\n", lines[grp + 5])
 
+    assert_equal("00:00.000      0: json string\n", lines[grp + 6])
+    assert_equal("00:00.000  >   {\n", lines[grp + 7])
+    assert_equal("00:00.000  >     \"key2\": [\n", lines[grp + 8])
+    assert_equal("00:00.000  >       \"val2\"\n", lines[grp + 9])
+    assert_equal("00:00.000  >     ]\n", lines[grp + 10])
+    assert_equal("00:00.000  >   }\n", lines[grp + 11])
+
     # excp
-    grp = 29
+    grp = 35
     assert_equal("00:00.000 EXCP divided by 0\n", lines[grp + 0])
     assert_equal("00:00.000 EXCP Backtrace:\n", lines[grp + 1])
     assert(lines[grp + 2].start_with?('00:00.000 EXCP    '))
 
     # hex
-    grp = 32
+    grp = 38
     assert_equal("00:00.000      0: hex 3 bytes\n", lines[grp + 0])
     assert_equal("00:00.000          0 0x00: 12 13 14\n", lines[grp + 1])
     assert_equal("00:00.000      0: hex 18 bytes\n", lines[grp + 2])
@@ -130,7 +141,7 @@ class Tp002Elapsed < Minitest::Test
     assert_equal("00:00.000      0: bytes 5 ints\n", lines[grp + 7])
     assert_equal("00:00.000          0 0x00: 48 65 6C 6C 6F\n", lines[grp + 8])
 
-    grp = 41
+    grp = 47
     # full_dts e.g.   DTS  2025/05/11 13:25:47.965
     assert_match(/\s+ DTS  \d\d\d\d\/\d\d\/\d\d \d\d:\d\d:\d\d\.\d\d\d\n/, lines[grp + 0])
   end

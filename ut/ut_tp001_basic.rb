@@ -15,6 +15,8 @@ class Tp001Basic < Minitest::Test
     log.set_format('elapsed')
     log.term
 
+    log.ut_start_time(0.0) # not needed; for coverage only
+
     # the file exists and it is empty
     assert(File.exist?(log_path))
     lines = helper_readlog

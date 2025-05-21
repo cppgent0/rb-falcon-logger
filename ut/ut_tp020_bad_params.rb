@@ -1,99 +1,58 @@
-# import os
-# import unittest
-#
-# from medver_pytest import pth
-#
-# from tools import loader
-#
-# loader.loader_init()
-#
-# from src.falcon_logger import FalconLogger  # pylint: disable=wrong-import-position # noqa: E402
-#
-#
-# # -------------------
-# class TestTp020BadParams(unittest.TestCase):
-#     # --------------------
-#     @classmethod
-#     def setUpClass(cls):
-#         pth.init()
-#
-#     # -------------------
-#     def setUp
-#         print('')
-#         log_path = os.path.join('out', 'ver', 'ver.log')
-#
-#     # -------------------
-#     def tearDown
-#         pass
-#
-#     # --------------------
-#     @classmethod
-#     def tearDownClass(cls):
-#         pth.term()
-#
-#     # --------------------
-#     def test_tp020_invalid_params
-#         pth.proto.protocol('tp-020', 'invalid params')
-#
-# verify max_entries must be greater than 0')
-#         helper_cleanup
-#         excp_raised = False
-#         try:
-#             FalconLogger.new(log_path, max_entries=0)
-#         except Exception as excp:  # pylint: disable=broad-exception-caught
-#             excp_raised = True
-#             assert_equal('max_entries must be greater than 0', str(excp))
-#         assert(excp_raised)
-#
-# verify loop_delay must be 0.100 or greater')
-#         helper_cleanup
-#         excp_raised = False
-#         try:
-#             FalconLogger.new(log_path, loop_delay=0.00099)
-#         except Exception as excp:  # pylint: disable=broad-exception-caught
-#             excp_raised = True
-#             assert_equal('loop_delay must be >= 0.001 seconds', str(excp))
-#         assert(excp_raised)
-#
-# verify set_format')
-#         helper_cleanup
-#         excp_raised = False
-#         try:
-#             log = FalconLogger.new()
-#             log.set_format('bad_format')
-#         except Exception as excp:  # pylint: disable=broad-exception-caught
-#             excp_raised = True
-#             assert_equal('Unknown format: "bad_format", choose "elapsed", "prefix" or "none"', str(excp))
-#         assert(excp_raised)
-#
-# verify mode')
-#         helper_cleanup
-#         excp_raised = False
-#         try:
-#             log = FalconLogger.new(mode='bad_mode')
-#         except Exception as excp:  # pylint: disable=broad-exception-caught
-#             excp_raised = True
-#             assert_equal('Unknown mode: "bad_mode", choose "normal", "ut", "mock" or "null"', str(excp))
-#         assert(excp_raised)
-#
-# verify set_max_dots')
-#         helper_cleanup
-#         excp_raised = False
-#         try:
-#             log = FalconLogger.new()
-#             log.set_max_dots(0)
-#         except Exception as excp:  # pylint: disable=broad-exception-caught
-#             excp_raised = True
-#             assert_equal('max_dots must be greater than 0', str(excp))
-#         assert(excp_raised)
-#
-#     # --------------------
-#     def _cleanup
-#         if File.exist?(log_path):
-#             os.remove(log_path)
-#
-#     # --------------------
-#     def _readlog
-#         with open(log_path, 'r', encoding='utf-8') as fp:
-#             lines = fp.readlines()
-#         return lines
+# frozen_string_literal: true
+require 'minitest/autorun'
+require_relative 'test_helper'
+
+###
+# tp-020: invalid params
+class Tp020BadParams < Minitest::Test
+  include TestHelper
+
+  # --------------------
+  def test_tp020_invalid_params
+    # verify logger functions
+    helper_cleanup
+
+    # verify max_entries must be greater than 0')
+    helper_cleanup
+    excp = assert_raises(Exception) do
+      FalconLogger.new(path: log_path, max_entries: 0)
+    end
+    assert_equal('max_entries must be greater than 0', excp.message)
+    lines = helper_readlog
+    assert_equal(0, lines.length)
+
+    # verify loop_delay must be 0.100 or greater')
+    helper_cleanup
+    excp = assert_raises(Exception) do
+      FalconLogger.new(path: log_path, loop_delay: 0.00099)
+    end
+    assert_equal('loop_delay must be >= 0.001 seconds', excp.message)
+    lines = helper_readlog
+    assert_equal(0, lines.length)
+
+    # verify set_format
+    helper_cleanup
+    excp = assert_raises(Exception) do
+      log = FalconLogger.new
+      log.set_format('bad_format')
+    end
+    assert_equal('Unknown format: "bad_format", choose "elapsed", "prefix" or "none"', excp.message)
+    assert(!File.exist?(log_path))
+
+    # verify mode
+    helper_cleanup
+    excp = assert_raises(Exception) do
+      FalconLogger.new(mode: 'bad_mode')
+    end
+    assert_equal('Unknown mode: "bad_mode", choose "normal", "ut", "mock" or "null"', excp.message)
+    assert(!File.exist?(log_path))
+
+    # verify set_max_dots
+    excp = assert_raises(Exception) do
+      log = FalconLogger.new
+      log.set_max_dots(0)
+    end
+    assert_equal('max_dots must be greater than 0', excp.message)
+    assert(!File.exist?(log_path))
+  end
+end

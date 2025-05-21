@@ -125,7 +125,7 @@ class FalconLogger
     elsif mode == 'null'
       @log_it = method(:_log_it_null)
     else
-      raise(ArgumentError, "Unknown mode: '#{mode}', choose 'normal', 'ut', 'mock' or 'null'")
+      raise(ArgumentError, "Unknown mode: \"#{mode}\", choose \"normal\", \"ut\", \"mock\" or \"null\"")
     end
 
     # try ensure at least one save() and thread cleanup is done
@@ -209,7 +209,7 @@ class FalconLogger
     elsif form == 'none'
       @log_format = LogFormat::NONE
     else
-      raise(ArgumentError, 'Unknown format: "{form}", choose "elapsed", "prefix" or "none"')
+      raise(ArgumentError, "Unknown format: \"#{form}\", choose \"elapsed\", \"prefix\" or \"none\"")
     end
 
     _set_log_it_ut_fn if %w[ut mock].include?(@logging_mode)
@@ -227,7 +227,10 @@ class FalconLogger
     elsif @log_format == LogFormat::NONE
       @log_it = method(:_log_it_ut_none)
     else
-      puts("BUG in _set_log_it_ut_fn: unhandled log format #{@log_format}")
+      # :nocov:
+      # coverage: cannot be done in a UT
+      puts("BUG in _set_log_it_ut_fn : unhandled log format #{@log_format}")
+      # :nocov:
     end
   end
 
@@ -307,8 +310,9 @@ class FalconLogger
   # @param info  the line info
   # @return nil
   def _log_it_ut_none(info)
-    return unless info[0] || info[1] # always_print or verbose
+    return unless info[0] || info[1]
 
+    # always_print or verbose
     if info[3].nil? && info[4] == [nil]
       line = 'DTS'
     elsif info[3] == '.' && info[4] == [nil]
@@ -325,8 +329,9 @@ class FalconLogger
   # @param info  the line info
   # @return nil
   def _log_it_ut_prefix(info)
-    return unless info[0] || info[1] # always_print or verbose
+    return unless info[0] || info[1]
 
+    # always_print or verbose
     prefix = info[3]
     if prefix.nil? && info[4] == [nil]
       line   = 'DTS'
@@ -349,8 +354,9 @@ class FalconLogger
   # @param info  the line info
   # @return nil
   def _log_it_ut_elapsed(info)
-    return unless info[0] || info[1] # always_print or verbose
+    return unless info[0] || info[1]
 
+    # always_print or verbose
     dts = info[2]
 
     elapsed = Time.at(dts - @start_time)
@@ -559,7 +565,7 @@ class FalconLogger
   def hex(data, *args)
     now = Time.now
     @log_it.call([false, @verbose, now, ' ', args].freeze)
-    line = format('%3d 0x%02X:', 0, 0) # ''"#{i:>3} 0x#{i:02X}:"
+    line = format('%3d 0x%02X:', 0, 0)
     data = data.bytes.to_a if data.is_a?(String)
 
     # data.each_char
@@ -568,10 +574,10 @@ class FalconLogger
       if col >= 16
         @log_it.call([false, @verbose, now, '', [' ', line]].freeze)
         col  = 0
-        line = format('%3d 0x%02X:', i, i) # f'{i:>3} 0x{i:02X}:'
+        line = format('%3d 0x%02X:', i, i)
       end
 
-      line += format(' %02X', ch) # f' {ch:02X}'
+      line += format(' %02X', ch)
       col  += 1
       line += '  ' if col == 8
     end
@@ -650,7 +656,10 @@ class FalconLogger
     excp.backtrace.each do |line|
       @log_it.call([true, @verbose, now, 'EXCP', ['  ', line]].freeze)
       count += 1
+      # :nocov:
+      # coverage: cannot be done in a UT; minitest adds an unknown number of excp lines
       break if count > max_lines
+      # :nocov:
     end
   end
 
@@ -674,7 +683,10 @@ class FalconLogger
     while count.positive?
       # in some closing/race conditions, the file may be closed in the middle of a loop
       # note this can be applied to stdout as well.
+      # :nocov:
+      # coverage: cannot be done in a UT
       break if @fp.closed?
+      # :nocov:
 
       # get the next tuple: (always_print, verbose, dts, prefix, args)
       tuple        = @queue.pop
