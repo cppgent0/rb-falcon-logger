@@ -54,7 +54,7 @@ class Tp010UtModeElapsed < Minitest::Test
     # excp
     val = 5
     begin
-      val /= 0
+      val / 0
     rescue ZeroDivisionError => e
       log.exception(e, max_lines: 1)
     end

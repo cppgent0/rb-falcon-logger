@@ -107,6 +107,7 @@ class FalconLogger
     @finished = false
 
     # === log_mode related
+    _init_cfg(max_entries, loop_delay)
     if mode.nil? || mode == 'normal'
       @logging_mode = 'normal'
       @log_it       = method(:_log_it_normal)
@@ -118,7 +119,6 @@ class FalconLogger
       else
         @fp = File.open(@path, 'w', encoding: 'UTF-8')
       end
-      _init_cfg(max_entries, loop_delay)
       _init_thread
     elsif %w[ut mock].include?(mode)
       _set_log_it_ut_fn

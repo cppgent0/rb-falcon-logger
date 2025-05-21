@@ -656,7 +656,169 @@
       </library>
     </orderEntry>
     <orderEntry type="module-library">
-      <library name="rubocop (v1.75.6) [path][gem]" type="rubylib">
+      <library name="reqmts_rb_common (v0.0.1) [path][gem]" type="rubylib">
+        <properties>
+          <option name="additionalInfo">
+            <AdditionalInfo>
+              <option name="authors" value="J. Arrizza" />
+              <option name="email" value="N/A" />
+              <option name="homepage" value="N/A" />
+              <option name="summary" value="gems for all ruby apps and modules" />
+            </AdditionalInfo>
+          </option>
+          <option name="dependencies">
+            <list>
+              <Dependency>
+                <option name="bounds">
+                  <list>
+                    <Bound>
+                      <option name="operator" value="&gt;=" />
+                      <option name="version" value="0" />
+                    </Bound>
+                  </list>
+                </option>
+                <option name="doRequire" value="true" />
+                <option name="name" value="os" />
+              </Dependency>
+              <Dependency>
+                <option name="bounds">
+                  <list>
+                    <Bound>
+                      <option name="operator" value="&gt;=" />
+                      <option name="version" value="0" />
+                    </Bound>
+                  </list>
+                </option>
+                <option name="doRequire" value="true" />
+                <option name="name" value="minitest" />
+              </Dependency>
+              <Dependency>
+                <option name="bounds">
+                  <list>
+                    <Bound>
+                      <option name="operator" value="&gt;=" />
+                      <option name="version" value="0" />
+                    </Bound>
+                  </list>
+                </option>
+                <option name="doRequire" value="true" />
+                <option name="name" value="minitest-reporters" />
+              </Dependency>
+              <Dependency>
+                <option name="bounds">
+                  <list>
+                    <Bound>
+                      <option name="operator" value="&gt;=" />
+                      <option name="version" value="0" />
+                    </Bound>
+                  </list>
+                </option>
+                <option name="doRequire" value="true" />
+                <option name="name" value="minitest-skip" />
+              </Dependency>
+              <Dependency>
+                <option name="bounds">
+                  <list>
+                    <Bound>
+                      <option name="operator" value="&gt;=" />
+                      <option name="version" value="0" />
+                    </Bound>
+                  </list>
+                </option>
+                <option name="doRequire" value="true" />
+                <option name="name" value="rake" />
+              </Dependency>
+              <Dependency>
+                <option name="bounds">
+                  <list>
+                    <Bound>
+                      <option name="operator" value="&gt;=" />
+                      <option name="version" value="0" />
+                    </Bound>
+                  </list>
+                </option>
+                <option name="doRequire" value="true" />
+                <option name="name" value="simplecov" />
+              </Dependency>
+              <Dependency>
+                <option name="bounds">
+                  <list>
+                    <Bound>
+                      <option name="operator" value="&gt;=" />
+                      <option name="version" value="0" />
+                    </Bound>
+                  </list>
+                </option>
+                <option name="doRequire" value="true" />
+                <option name="name" value="rubocop" />
+              </Dependency>
+              <Dependency>
+                <option name="bounds">
+                  <list>
+                    <Bound>
+                      <option name="operator" value="&gt;=" />
+                      <option name="version" value="0" />
+                    </Bound>
+                  </list>
+                </option>
+                <option name="doRequire" value="true" />
+                <option name="name" value="rubocop-minitest" />
+              </Dependency>
+              <Dependency>
+                <option name="bounds">
+                  <list>
+                    <Bound>
+                      <option name="operator" value="&gt;=" />
+                      <option name="version" value="0" />
+                    </Bound>
+                  </list>
+                </option>
+                <option name="doRequire" value="true" />
+                <option name="name" value="rubocop-performance" />
+              </Dependency>
+              <Dependency>
+                <option name="bounds">
+                  <list>
+                    <Bound>
+                      <option name="operator" value="&gt;=" />
+                      <option name="version" value="0" />
+                    </Bound>
+                  </list>
+                </option>
+                <option name="doRequire" value="true" />
+                <option name="name" value="rubocop-rake" />
+              </Dependency>
+              <Dependency>
+                <option name="bounds">
+                  <list>
+                    <Bound>
+                      <option name="operator" value="&gt;=" />
+                      <option name="version" value="0" />
+                    </Bound>
+                  </list>
+                </option>
+                <option name="doRequire" value="true" />
+                <option name="name" value="yard" />
+              </Dependency>
+            </list>
+          </option>
+          <option name="fromPath" value="true" />
+          <option name="name" value="reqmts_rb_common" />
+          <option name="requirePaths">
+            <list>
+              <option value="lib" />
+            </list>
+          </option>
+          <option name="url" value="file://$MODULE_DIR$/tools/xplat_utils/install" />
+          <option name="version" value="0.0.1" />
+        </properties>
+        <CLASSES />
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library">
+      <library name="rubocop (v1.75.7) [path][gem]" type="rubylib">
         <properties>
           <option name="additionalInfo">
             <AdditionalInfo>
@@ -673,25 +835,25 @@
               <option value="lib" />
             </list>
           </option>
-          <option name="url" value="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.75.6" />
-          <option name="version" value="1.75.6" />
+          <option name="url" value="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.75.7" />
+          <option name="version" value="1.75.7" />
         </properties>
         <CLASSES>
-          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.75.6/exe" />
-          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.75.6/lib" />
-          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.75.6/assets" />
-          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.75.6/config" />
+          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.75.7/exe" />
+          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.75.7/lib" />
+          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.75.7/assets" />
+          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.75.7/config" />
         </CLASSES>
         <JAVADOC />
         <SOURCES>
-          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.75.6/exe" />
-          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.75.6/lib" />
-          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.75.6/assets" />
-          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.75.6/config" />
+          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.75.7/exe" />
+          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.75.7/lib" />
+          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.75.7/assets" />
+          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.75.7/config" />
         </SOURCES>
         <excluded>
-          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.75.6/exe" />
-          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.75.6/assets" />
+          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.75.7/exe" />
+          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.75.7/assets" />
         </excluded>
       </library>
     </orderEntry>

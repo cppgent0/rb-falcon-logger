@@ -18,8 +18,7 @@ class Tp020BadParams < Minitest::Test
       FalconLogger.new(path: log_path, max_entries: 0)
     end
     assert_equal('max_entries must be greater than 0', excp.message)
-    lines = helper_readlog
-    assert_equal(0, lines.length)
+    assert(!File.exist?(log_path))
 
     # verify loop_delay must be 0.100 or greater')
     helper_cleanup
@@ -27,8 +26,7 @@ class Tp020BadParams < Minitest::Test
       FalconLogger.new(path: log_path, loop_delay: 0.00099)
     end
     assert_equal('loop_delay must be >= 0.001 seconds', excp.message)
-    lines = helper_readlog
-    assert_equal(0, lines.length)
+    assert(!File.exist?(log_path))
 
     # verify set_format
     helper_cleanup
