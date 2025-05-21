@@ -4,11 +4,11 @@ require_relative 'test_helper'
 
 ###
 # tp-002: elapsed time and prefix in log lines
-class Tp001Basic < Minitest::Test
+class Tp002Elapsed < Minitest::Test
   include TestHelper
 
   # --------------------
-  def test_tp002_elapsed_prefix
+  def test_tp002_elapsed
     # verify logger functions
     helper_cleanup
     log = FalconLogger.new(path: log_path)
@@ -49,7 +49,7 @@ class Tp001Basic < Minitest::Test
     begin
       val /= 0
     rescue ZeroDivisionError => e
-      log.exception(e)
+      log.exception(e, max_lines: 1)
     end
 
     # hex
@@ -69,7 +69,7 @@ class Tp001Basic < Minitest::Test
     log.term
 
     lines = helper_readlog
-    assert_equal(62, lines.length)
+    assert_equal(42, lines.length)
     grp = 0
     # e.g.                   DTS  2025/05/11 13:25:47.965
     assert_match(/\s+DTS  \d\d\d\d\/\d\d\/\d\d \d\d:\d\d:\d\d\.\d\d\d/, lines[grp + 0])
@@ -115,16 +115,10 @@ class Tp001Basic < Minitest::Test
     grp = 29
     assert_equal("00:00.000 EXCP divided by 0\n", lines[grp + 0])
     assert_equal("00:00.000 EXCP Backtrace:\n", lines[grp + 1])
-    # lines 29 - 51
-    # TODO: does not show the excp name when it fails inside minitest
-    # 23.times do |posn|
-    #   puts("#{posn}: #{lines[grp + posn]}")
-    # end
-    # assert_equal("00:00.000 EXCP     val = val / 0\n", lines[grp + 9])
-    # assert_equal("00:00.000 EXCP ZeroDivisionError: division by zero\n", lines[grp + 3])
+    assert(lines[grp + 2].start_with?('00:00.000 EXCP    '))
 
     # hex
-    grp = 52
+    grp = 32
     assert_equal("00:00.000      0: hex 3 bytes\n", lines[grp + 0])
     assert_equal("00:00.000          0 0x00: 12 13 14\n", lines[grp + 1])
     assert_equal("00:00.000      0: hex 18 bytes\n", lines[grp + 2])
@@ -135,8 +129,8 @@ class Tp001Basic < Minitest::Test
     assert_equal("00:00.000      0: bytes 5 ints\n", lines[grp + 7])
     assert_equal("00:00.000          0 0x00: 48 65 6C 6C 6F\n", lines[grp + 8])
 
-    # full_dts               DTS  2025/05/11 13:25:47.965
-    grp = 61
+    grp = 41
+    # full_dts e.g.   DTS  2025/05/11 13:25:47.965
     assert_match(/\s+ DTS  \d\d\d\d\/\d\d\/\d\d \d\d:\d\d:\d\d\.\d\d\d\n/, lines[grp + 0])
   end
 end

@@ -53,7 +53,7 @@
 #         log.raw("#{i}:", 'raw', 'line')
 #
 #         # enumerated lines
-#         log.output(None, "#{i}:", 'output (line none)')
+#         log.output(nil,"#{i}:", 'output (line none)')
 #         log.output(21, "#{i}:", 'output (line 21)')
 #         log.output(22, "#{i}:", 'output (line 22)')
 #         lines = [f'{i}: num_output (line 1)', f'{i}: num_output (line 2)']

@@ -489,7 +489,7 @@ class FalconLogger
     else
       new_args = [format('%3d]', lineno)]
     end
-    new_args.append(args)
+    new_args += args
     @log_it.call([false, @verbose, Time.now, ' --', new_args].freeze)
   end
 
@@ -638,15 +638,19 @@ class FalconLogger
   # --------------------
   ## log an exception
   #
-  # @param excp the exception to print
+  # @param excp        the exception to print
+  # @param max_lines   the maximum lines to print from the backtrace
   # @return nil
-  def exception(excp)
+  def exception(excp, max_lines: 3)
     now = Time.now
 
     @log_it.call([true, @verbose, now, 'EXCP', [excp.message]].freeze)
     @log_it.call([true, @verbose, now, 'EXCP', ['Backtrace:']].freeze)
+    count = 1
     excp.backtrace.each do |line|
       @log_it.call([true, @verbose, now, 'EXCP', ['  ', line]].freeze)
+      count += 1
+      break if count > max_lines
     end
   end
 
@@ -721,7 +725,7 @@ class FalconLogger
       if @log_format == LogFormat::PREFIX
         line = args.join(' ')
         if prefix.nil?
-          msg = line
+          msg = line # raw line
         else
           msg = format('%-4s %s', prefix, line)
         end
