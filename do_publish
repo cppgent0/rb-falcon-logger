@@ -9,12 +9,8 @@ function do_setup() {
   gem build "${cmn_mod_dir_name}.gemspec"
   cmn_check_rc 'gem build'
 
-  # NOTE: do not publish this sample gem!
-  # the publish disallowed by xplat.cfg entry do_publish.disallow
-  # just show the .gem has been created
-  ls -al "./${cmn_mod_dir_name}-${cmn_version}.gem"
-  # gem push "./${cmn_mod_dir_name}-${cmn_version}.gem"
-  # cmn_check_rc 'gem push'
+  gem push "./${cmn_mod_dir_name}-${cmn_version}.gem"
+  cmn_check_rc 'gem push'
 
   # to delete gem:
   # ensure API key has delete permissions

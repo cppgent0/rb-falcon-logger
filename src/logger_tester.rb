@@ -74,20 +74,20 @@ class LoggerTester
   # --------------------
   def run
     cycles = 2
-    cycles.times do |i|
+    cycles.times do |idx|
       @log.set_verbose(@last_verbose)
-      puts("@@@@@@@@@ cycle #{i}: verbose: #{@last_verbose} @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@")
+      puts("@@@@@@@@@ cycle #{idx}: verbose: #{@last_verbose} @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@")
 
-      _log_common(i)
-      _log_enumerated_lines(i)
-      _log_condition_checks(i)
-      _log_json(i)
-      _log_hex(i)
-      _log_compatibility(i)
+      _log_common(idx)
+      _log_enumerated_lines(idx)
+      _log_condition_checks(idx)
+      _log_json(idx)
+      _log_hex(idx)
+      _log_compatible(idx)
       _log_exception
-      # _check_elapsed_tests(idx)
-      # _check_empty_lines
-      # _check_dots(5)
+      _check_elapsed_tests(idx)
+      _check_empty_lines
+      _check_dots(5)
 
       # give the logger thread some CPU to write out any entries
       sleep(0.250)
@@ -113,6 +113,7 @@ class LoggerTester
     # @log.term
   end
 
+  # --------------------
   def _log_common(idx)
     @log.start("#{idx}:", 'start')
     @log.line("#{idx}:", 'line')
@@ -128,6 +129,7 @@ class LoggerTester
     @log.full_dts
   end
 
+  # --------------------
   def _log_enumerated_lines(idx)
     # enumerated lines
     @log.output(nil, "#{idx}:", 'output (line nil)')
@@ -137,7 +139,7 @@ class LoggerTester
     @log.num_output(lines)
   end
 
-  # condition checks lines
+  # --------------------
   def _log_condition_checks(idx)
     @log.check(true, "#{idx}:", 'check true')
     @log.check(false, "#{idx}:", 'check false')
@@ -146,6 +148,7 @@ class LoggerTester
     @log.check_all(false, 'check_all false title', lines)
   end
 
+  # --------------------
   def _log_json(idx)
     info = { 'key1' => ['val1'] }
     @log.json(info, "#{idx}:", 'json', 'list (json/hash)')
@@ -154,6 +157,7 @@ class LoggerTester
     @log.json(info, "#{idx}:", 'json', 'list (string)')
   end
 
+  # --------------------
   def _log_hex(idx)
     val = [0x12, 0x13, 0x14]
     @log.hex(val, "#{idx}:", 'hex')
@@ -162,8 +166,8 @@ class LoggerTester
     @log.hex(val, "#{idx}:", 'hex long')
   end
 
-  def _log_compatibility(idx)
-    # compatibility calls
+  # --------------------
+  def _log_compatible(idx)
     @log.debug("#{idx}:", 'debug')
     @log.info("#{idx}:", 'info')
     @log.warning("#{idx}:", 'warning')
@@ -171,6 +175,7 @@ class LoggerTester
     @log.critical("#{idx}:", 'critical')
   end
 
+  # --------------------
   def _log_exception
     val = 5
     begin
@@ -181,7 +186,7 @@ class LoggerTester
     @log.line("after excp; val=#{val}")
   end
 
-  # uncomment to check dts values
+  # --------------------
   def _check_elapsed_tests(idx)
     return unless @last_verbose
 
@@ -190,6 +195,7 @@ class LoggerTester
     @log.line("#{idx}:", 'start + 250ms')
     sleep(0.123)
     @log.line("#{idx}:", 'start + 373ms')
+    sleep(0.100)
     @log.ut_start_time(Time.now - 3599)
     @log.line("#{idx}:", 'time - 3599')
     sleep(0.50)
@@ -200,6 +206,7 @@ class LoggerTester
     @log.line("#{idx}:", 'time - 3599 + 1.001')
   end
 
+  # --------------------
   def _check_empty_lines
     # check if empty line works
     @log.debug('before empty line')
@@ -207,6 +214,7 @@ class LoggerTester
     @log.debug('after  empty line')
   end
 
+  # --------------------
   def _check_dots(num_cycles)
     @log.set_max_dots(50)
     @log.line('before dots')

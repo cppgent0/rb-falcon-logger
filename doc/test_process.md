@@ -1,4 +1,4 @@
-# How to test devrb-gem-template
+# How to test rb-falcon-logger
 
 ## Test process
 

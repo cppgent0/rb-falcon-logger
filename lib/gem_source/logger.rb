@@ -86,8 +86,6 @@ class FalconLogger
     @log_format = LogFormat::ELAPSED
     ## holds the last time a full DTS was written to the log;
     # printed at the beginning and once per hour
-    # TODO: delete
-    # @start_time = Time.now
     @start_time = Time.at(0.0)
     ## current number of dots printed
     @dots = 0
