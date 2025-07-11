@@ -4,4 +4,4 @@ source tools/xplat_utils/set_common_rb.sh
 
 # param $1: make_pdf: '' or True => generate pdf, False => no PDF
 cmn_gen_files 'gen_constants' ''
-cmn_do_doc "$1"
+cmn_do_doc False

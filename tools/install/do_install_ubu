@@ -23,11 +23,8 @@ echo "---> ${tag}: deleting current venv ..."
 rm -rf venv
 
 rm -f Gemfile.lock
-bundle install
+bundle install || exit 1
 
 source tools/xplat_utils/set_common_rb.sh
 export tag="do_install"
 cmn_setup_outdir
-
-echo "---> ${tag}: checking for out of date gems ..."
-cmn_gem_outofdate
