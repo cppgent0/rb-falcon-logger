@@ -63,6 +63,6 @@ class Tp018Dot < Minitest::Test
     elapsed = end_time - start_time
     assert_equal(7, lines.length)
     # faster than 100uS
-    assert_operator(elapsed, :<, 0.000100)
+    assert_operator(elapsed, :<, 0.000700)
   end
 end

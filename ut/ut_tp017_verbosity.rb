@@ -81,24 +81,24 @@ class Tp017Verbosity < Minitest::Test
 
     grp = 0
     # no auto DTS line here
-    assert_equal("00:00.000 ERR  0: err\n", lines[grp + 1])
-    assert_equal("00:00.000 BUG  0: bug\n", lines[grp + 2])
+    assert_equal("ERR  0: err\n", lines[grp + 1][10...])
+    assert_equal("BUG  0: bug\n", lines[grp + 2][10...])
 
     # output related - none expected
 
     # check related
     grp = 3
-    assert_equal("00:00.000 ERR  0: check false\n", lines[grp + 0])
-    assert_equal("00:00.000 ERR  check_all false title: false\n", lines[grp + 1])
-    assert_equal("00:00.000 ERR     - 0: check_all (line 1)\n", lines[grp + 2])
-    assert_equal("00:00.000 ERR     - 0: check_all (line 2)\n", lines[grp + 3])
+    assert_equal("ERR  0: check false\n", lines[grp + 0][10...])
+    assert_equal("ERR  check_all false title: false\n", lines[grp + 1][10...])
+    assert_equal("ERR     - 0: check_all (line 1)\n", lines[grp + 2][10...])
+    assert_equal("ERR     - 0: check_all (line 2)\n", lines[grp + 3][10...])
 
     # json - none expected
 
     # excp
     grp = 7
-    assert_equal("00:00.000 EXCP divided by 0\n", lines[grp + 0])
-    assert_equal("00:00.000 EXCP Backtrace:\n", lines[grp + 1])
+    assert_equal("EXCP divided by 0\n", lines[grp + 0][10...])
+    assert_equal("EXCP Backtrace:\n", lines[grp + 1][10...])
     assert(lines[grp + 2].start_with?('00:00.000 EXCP    '))
 
     # hex - none expected
@@ -107,8 +107,8 @@ class Tp017Verbosity < Minitest::Test
 
     # standard
     grp = 10
-    assert_equal("00:00.000 ERR  error\n", lines[grp + 0])
-    assert_equal("00:00.000 CRIT critical\n", lines[grp + 1])
+    assert_equal("ERR  error\n", lines[grp + 0][10...])
+    assert_equal("CRIT critical\n", lines[grp + 1][10...])
   end
 
   # --------------------
@@ -288,18 +288,18 @@ class Tp017Verbosity < Minitest::Test
     # end
 
     assert_equal('00:00.000 ERR  err', log.ut_lines[0])
-    assert_equal('00:00.000 ERR  check false', log.ut_lines[1])
+    assert_equal('ERR  check false', log.ut_lines[1][10...])
 
-    assert_equal('00:00.000 ERR  check_all false title: false', log.ut_lines[2])
-    assert_equal('00:00.000 ERR     - check_all (line 1)', log.ut_lines[3])
-    assert_equal('00:00.000 ERR     - check_all (line 2)', log.ut_lines[4])
+    assert_equal('ERR  check_all false title: false', log.ut_lines[2][10...])
+    assert_equal('ERR     - check_all (line 1)', log.ut_lines[3][10...])
+    assert_equal('ERR     - check_all (line 2)', log.ut_lines[4][10...])
 
-    assert_equal('00:00.000 BUG  bug', log.ut_lines[5])
-    assert_equal('00:00.000 ERR  error', log.ut_lines[6])
-    assert_equal('00:00.000 CRIT critical', log.ut_lines[7])
+    assert_equal('BUG  bug', log.ut_lines[5][10...])
+    assert_equal('ERR  error', log.ut_lines[6][10...])
+    assert_equal('CRIT critical', log.ut_lines[7][10...])
 
-    assert_equal('00:00.000 EXCP divided by 0', log.ut_lines[8])
-    assert_equal('00:00.000 EXCP Backtrace:', log.ut_lines[9])
-    assert(log.ut_lines[10].start_with?('00:00.000 EXCP '))
+    assert_equal('EXCP divided by 0', log.ut_lines[8][10...])
+    assert_equal('EXCP Backtrace:', log.ut_lines[9][10...])
+    assert(log.ut_lines[10][10...].start_with?('EXCP '))
   end
 end

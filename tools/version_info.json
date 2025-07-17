@@ -9,8 +9,8 @@
   "win": {},
   "macos": {
     "macOS 15.5, Ruby 3.3.5": {
-      "num_runs": 2,
-      "run_date": "2025-06-27",
+      "num_runs": 36,
+      "run_date": "2025-07-17",
       "cov_pct": 100.0
     }
   },
