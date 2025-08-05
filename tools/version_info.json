@@ -6,7 +6,13 @@
       "cov_pct": 100.0
     }
   },
-  "win": {},
+  "win": {
+    "MINGW64_NT-10.0-26100, Ruby 3.3.6": {
+      "num_runs": 10,
+      "run_date": "2025-08-05",
+      "cov_pct": 100.0
+    }
+  },
   "macos": {
     "macOS 15.5, Ruby 3.3.5": {
       "num_runs": 36,

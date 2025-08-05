@@ -3,18 +3,8 @@ export tag="do_install"
 
 if [ "$1" = "full" ]; then
   echo "---> ${tag}: Full mode ..."
-  sudo apt update
-  echo TODO create tools/xplat_utils/install/do_install_ruby_ubu
-  # TODO add to that script:  sudo apt install -y ruby
-  # TODO move this to that script
-  sudo apt install -y ruby-dev
-  sudo gem install bundler
-
-  # sudo tools/xplat_utils/install/do_install_libreoffice_ubu
-  # TODO: doxygen not needed, but the tools to gen a PDF will be needed
-  # sudo tools/xplat_utils/install/do_install_doxygen_ubu
-  # sudo tools/xplat_utils/install/do_install_tk_ubu
-  sudo apt upgrade -y
+  tools/xplat_utils/install/do_install_full_ubu_rb
+  # no additional components needed
 else
   echo "---> ${tag}: Fast mode ..."
 fi
@@ -23,7 +13,7 @@ echo "---> ${tag}: deleting current venv ..."
 rm -rf venv
 
 rm -f Gemfile.lock
-bundle install || exit 1
+bundle install
 
 source tools/xplat_utils/set_common_rb.sh
 export tag="do_install"

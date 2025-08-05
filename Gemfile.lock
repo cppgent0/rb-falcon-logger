@@ -26,7 +26,7 @@ GEM
     rainbow (3.1.1)
     rake (13.3.0)
     regexp_parser (2.11.0)
-    rubocop (1.79.1)
+    rubocop (1.79.2)
       json (~> 2.3)
       language_server-protocol (~> 3.17.0.2)
       lint_roller (~> 1.1.0)
@@ -64,8 +64,7 @@ GEM
     yard (0.9.37)
 
 PLATFORMS
-  ruby
-  x86_64-linux-gnu
+  x64-mingw-ucrt
 
 DEPENDENCIES
   minitest
@@ -81,7 +80,7 @@ DEPENDENCIES
   yard
 
 RUBY VERSION
-   ruby 3.2.3p157
+   ruby 3.3.6p108
 
 BUNDLED WITH
-   2.6.9
+   2.7.1

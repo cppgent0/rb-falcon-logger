@@ -1,0 +1,20 @@
+#! /usr/bin/env bash
+export tag="do_install"
+
+if [ "$1" = "full" ]; then
+  echo "---> ${tag}: Full mode ..."
+  tools/xplat_utils/install/do_install_full_msys2_rb
+  # no additional components needed
+else
+  echo "---> ${tag}: Fast mode ..."
+fi
+
+echo "---> ${tag}: deleting current venv ..."
+rm -rf venv
+
+rm -f Gemfile.lock
+bundle install
+
+source tools/xplat_utils/set_common_rb.sh
+export tag="do_install"
+cmn_setup_outdir
