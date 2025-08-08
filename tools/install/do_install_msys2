@@ -5,6 +5,7 @@ if [ "$1" = "full" ]; then
   echo "---> ${tag}: Full mode ..."
   tools/xplat_utils/install/do_install_full_msys2_rb
   # no additional components needed
+  rm -f Gemfile.lock
 else
   echo "---> ${tag}: Fast mode ..."
 fi
@@ -12,7 +13,7 @@ fi
 echo "---> ${tag}: deleting current venv ..."
 rm -rf venv
 
-rm -f Gemfile.lock
+bundle lock --add-platform x64_mingw
 bundle install
 
 source tools/xplat_utils/set_common_rb.sh
