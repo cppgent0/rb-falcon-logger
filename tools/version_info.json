@@ -18,6 +18,11 @@
       "num_runs": 38,
       "run_date": "2025-08-06",
       "cov_pct": 100.0
+    },
+    "macOS 15.6, Ruby 3.3.5": {
+      "num_runs": 2,
+      "run_date": "2025-08-08",
+      "cov_pct": 100.0
     }
   },
   "rpi": {}
