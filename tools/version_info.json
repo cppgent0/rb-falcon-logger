@@ -8,8 +8,8 @@
   },
   "win": {
     "MINGW64_NT-10.0-26100, Ruby 3.3.6": {
-      "num_runs": 10,
-      "run_date": "2025-08-05",
+      "num_runs": 14,
+      "run_date": "2025-08-08",
       "cov_pct": 100.0
     }
   },

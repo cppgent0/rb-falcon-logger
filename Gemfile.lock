@@ -64,8 +64,8 @@ GEM
     yard (0.9.37)
 
 PLATFORMS
-  ruby
-  x86_64-linux-gnu
+  mingw
+  x64-mingw-ucrt
 
 DEPENDENCIES
   minitest
@@ -81,7 +81,7 @@ DEPENDENCIES
   yard
 
 RUBY VERSION
-   ruby 3.2.3p157
+   ruby 3.3.6p108
 
 BUNDLED WITH
    2.7.1
