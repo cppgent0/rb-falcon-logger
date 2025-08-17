@@ -24,7 +24,5 @@ cmn_gen_files 'gen_constants' ''
 cmn_coverage_reset
 run_ut "$@"
 
-cmn_version_info
-
 cmn_log_overall "$tag"
 exit "${OVERALLRC}"
