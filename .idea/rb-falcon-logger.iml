@@ -626,7 +626,7 @@
       </library>
     </orderEntry>
     <orderEntry type="module-library">
-      <library name="regexp_parser (v2.11.0) [path][gem]" type="rubylib">
+      <library name="regexp_parser (v2.11.2) [path][gem]" type="rubylib">
         <properties>
           <option name="additionalInfo">
             <AdditionalInfo>
@@ -643,20 +643,20 @@
               <option value="lib" />
             </list>
           </option>
-          <option name="url" value="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/regexp_parser-2.11.0" />
-          <option name="version" value="2.11.0" />
+          <option name="url" value="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/regexp_parser-2.11.2" />
+          <option name="version" value="2.11.2" />
         </properties>
         <CLASSES>
-          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/regexp_parser-2.11.0/lib" />
+          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/regexp_parser-2.11.2/lib" />
         </CLASSES>
         <JAVADOC />
         <SOURCES>
-          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/regexp_parser-2.11.0/lib" />
+          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/regexp_parser-2.11.2/lib" />
         </SOURCES>
       </library>
     </orderEntry>
     <orderEntry type="module-library">
-      <library name="rubocop (v1.79.2) [path][gem]" type="rubylib">
+      <library name="rubocop (v1.80.2) [path][gem]" type="rubylib">
         <properties>
           <option name="additionalInfo">
             <AdditionalInfo>
@@ -673,25 +673,25 @@
               <option value="lib" />
             </list>
           </option>
-          <option name="url" value="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.79.2" />
-          <option name="version" value="1.79.2" />
+          <option name="url" value="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.80.2" />
+          <option name="version" value="1.80.2" />
         </properties>
         <CLASSES>
-          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.79.2/exe" />
-          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.79.2/lib" />
-          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.79.2/assets" />
-          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.79.2/config" />
+          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.80.2/exe" />
+          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.80.2/lib" />
+          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.80.2/assets" />
+          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.80.2/config" />
         </CLASSES>
         <JAVADOC />
         <SOURCES>
-          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.79.2/exe" />
-          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.79.2/lib" />
-          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.79.2/assets" />
-          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.79.2/config" />
+          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.80.2/exe" />
+          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.80.2/lib" />
+          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.80.2/assets" />
+          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.80.2/config" />
         </SOURCES>
         <excluded>
-          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.79.2/exe" />
-          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.79.2/assets" />
+          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.80.2/exe" />
+          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-1.80.2/assets" />
         </excluded>
       </library>
     </orderEntry>
@@ -726,7 +726,7 @@
       </library>
     </orderEntry>
     <orderEntry type="module-library">
-      <library name="rubocop-minitest (v0.38.1) [path][gem]" type="rubylib">
+      <library name="rubocop-minitest (v0.38.2) [path][gem]" type="rubylib">
         <properties>
           <option name="additionalInfo">
             <AdditionalInfo>
@@ -743,22 +743,22 @@
               <option value="lib" />
             </list>
           </option>
-          <option name="url" value="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-minitest-0.38.1" />
-          <option name="version" value="0.38.1" />
+          <option name="url" value="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-minitest-0.38.2" />
+          <option name="version" value="0.38.2" />
         </properties>
         <CLASSES>
-          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-minitest-0.38.1/lib" />
-          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-minitest-0.38.1/config" />
+          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-minitest-0.38.2/lib" />
+          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-minitest-0.38.2/config" />
         </CLASSES>
         <JAVADOC />
         <SOURCES>
-          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-minitest-0.38.1/lib" />
-          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-minitest-0.38.1/config" />
+          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-minitest-0.38.2/lib" />
+          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-minitest-0.38.2/config" />
         </SOURCES>
       </library>
     </orderEntry>
     <orderEntry type="module-library">
-      <library name="rubocop-performance (v1.25.0) [path][gem]" type="rubylib">
+      <library name="rubocop-performance (v1.26.0) [path][gem]" type="rubylib">
         <properties>
           <option name="additionalInfo">
             <AdditionalInfo>
@@ -775,17 +775,17 @@
               <option value="lib" />
             </list>
           </option>
-          <option name="url" value="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-performance-1.25.0" />
-          <option name="version" value="1.25.0" />
+          <option name="url" value="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-performance-1.26.0" />
+          <option name="version" value="1.26.0" />
         </properties>
         <CLASSES>
-          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-performance-1.25.0/lib" />
-          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-performance-1.25.0/config" />
+          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-performance-1.26.0/lib" />
+          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-performance-1.26.0/config" />
         </CLASSES>
         <JAVADOC />
         <SOURCES>
-          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-performance-1.25.0/lib" />
-          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-performance-1.25.0/config" />
+          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-performance-1.26.0/lib" />
+          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/rubocop-performance-1.26.0/config" />
         </SOURCES>
       </library>
     </orderEntry>
@@ -963,7 +963,7 @@
       </library>
     </orderEntry>
     <orderEntry type="module-library">
-      <library name="unicode-display_width (v3.1.4) [path][gem]" type="rubylib">
+      <library name="unicode-display_width (v3.1.5) [path][gem]" type="rubylib">
         <properties>
           <option name="additionalInfo">
             <AdditionalInfo>
@@ -980,20 +980,20 @@
               <option value="lib" />
             </list>
           </option>
-          <option name="url" value="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/unicode-display_width-3.1.4" />
-          <option name="version" value="3.1.4" />
+          <option name="url" value="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/unicode-display_width-3.1.5" />
+          <option name="version" value="3.1.5" />
         </properties>
         <CLASSES>
-          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/unicode-display_width-3.1.4/lib" />
-          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/unicode-display_width-3.1.4/data" />
+          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/unicode-display_width-3.1.5/lib" />
+          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/unicode-display_width-3.1.5/data" />
         </CLASSES>
         <JAVADOC />
         <SOURCES>
-          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/unicode-display_width-3.1.4/lib" />
-          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/unicode-display_width-3.1.4/data" />
+          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/unicode-display_width-3.1.5/lib" />
+          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/unicode-display_width-3.1.5/data" />
         </SOURCES>
         <excluded>
-          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/unicode-display_width-3.1.4/data" />
+          <root url="file://$MODULE_DIR$/venv/ruby/3.2.0/gems/unicode-display_width-3.1.5/data" />
         </excluded>
       </library>
     </orderEntry>

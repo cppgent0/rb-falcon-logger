@@ -12,8 +12,16 @@ see src/logger_tester.rb for a full example
 
 Use doit script to run the logger.
 
-TODO logger_tester args
-TODO multithreaded_tester
+```text
+./doit           # (default) normal mode
+./doit normal
+./doit immediate
+./doit ut
+./doit mock      # same as ut mode
+./doit null      # no output
+
+./doit thread    # runs multiple loggers in multiple threads
+```
 
 ## parameters and functions
 
@@ -30,9 +38,10 @@ Use these on the logger creation: ```@log = FalconLogger(path: etc, max_entries:
 * use ```@log.save``` to force the queue to be saved. Generally not recommended.
 * use ```@log.term``` to clear out the queue and gracefully end the background thread
 
-There are 3 modes: ```FalconLogger(mode: 'normal')```
+There are 4 modes: ```FalconLogger(mode: 'normal')```
 
 * nil or 'normal': (default) writes a line to stdout or the file. See below for outputs
+* 'immediate': does not use a bg thread
 * 'ut' or 'mock': useful in UTs. These do not write to stdout or to a file.
     * The lines are saved in an internal list accessible by: ```@log.ut_lines```.
     * Use ```@log.ut_clear``` or ```@log.ut_lines = []``` to empty it.

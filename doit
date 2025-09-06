@@ -10,7 +10,6 @@ function run_it() {
   # ruby sample/main.rb
   
   bundle exec ruby src/main.rb "$@" | cmn_tee
-  # bundle exec ruby src/pf_test.rb "$@" | cmn_tee
   cmn_check_rc 'run_it'
 }
 

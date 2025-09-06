@@ -1,9 +1,6 @@
 # frozen_string_literal: true
 require 'json'
 
-# import atexit
-# import threading
-
 # -------------------
 ## Sample gem source
 class FalconLogger
@@ -118,6 +115,8 @@ class FalconLogger
         @fp = File.open(@path, 'w', encoding: 'UTF-8')
       end
       _init_thread
+    elsif mode == 'immediate'
+      _set_log_it_immediate_fn
     elsif %w[ut mock].include?(mode)
       _set_log_it_ut_fn
     elsif mode == 'null'
@@ -210,7 +209,20 @@ class FalconLogger
       raise(ArgumentError, "Unknown format: \"#{form}\", choose \"elapsed\", \"prefix\" or \"none\"")
     end
 
-    _set_log_it_ut_fn if %w[ut mock].include?(@logging_mode)
+    if %w[immediate].include?(@logging_mode)
+      _set_log_it_immediate_fn
+    elsif %w[ut mock].include?(@logging_mode)
+      _set_log_it_ut_fn
+    end
+  end
+
+  # --------------------
+  ## write the line to stdout
+  #
+  # @return nil
+  def _set_log_it_immediate_fn
+    @fp     = $stdout
+    @log_it = method(:_log_it_immediate)
   end
 
   # --------------------
@@ -273,6 +285,21 @@ class FalconLogger
   #
   # @return nil
   def term
+    if @logging_mode == 'normal'
+      term_normal
+    else
+      # for immediate do a final flush
+      # other modes don't need it, but it won't harm anything
+      $stdout.flush
+    end
+  end
+
+  # --------------------
+  ## terminate in normal mode
+  # stop the thread, save any remaining line in the internal queue
+  #
+  # @return nil
+  def term_normal
     begin
       # since this will be called during atexit() handling,
       # stdout and/or file can be closed. Protect against this case.
@@ -282,7 +309,7 @@ class FalconLogger
     end
 
     @finished = true
-    @thread.join(5.0) unless @thread.nil? || !@thread.alive?
+    @thread.join(2.0) unless @thread.nil? || !@thread.alive?
   end
 
   # --------------------
@@ -300,6 +327,17 @@ class FalconLogger
   # @return nil
   def _log_it_normal(info)
     @queue.push(info)
+  end
+
+  # --------------------
+  ## since it's immediate mode, write the logging info to stdout and flush stdout
+  #
+  # @param info  the line info
+  # @return nil
+  def _log_it_immediate(info)
+    write_line(info)
+    # ensure to flush after every line/dot
+    $stdout.flush
   end
 
   # --------------------
@@ -383,9 +421,9 @@ class FalconLogger
   # --------------------
   ## since it's null mode, ignore the line
   #
-  # @param info  (ignored)
+  # @param _info  (ignored)
   # @return nil
-  def _log_it_null(info)
+  def _log_it_null(_info)
     # logging ignored
   end
 
@@ -687,91 +725,9 @@ class FalconLogger
       # :nocov:
 
       # get the next tuple: (always_print, verbose, dts, prefix, args)
-      tuple        = @queue.pop
-      always_print = tuple[0]
-      verbose      = tuple[1]
-      dts          = tuple[2]
-      prefix       = tuple[3]
-      args         = tuple[4]
-      count        -= 1
-
-      # uncomment to debug
-      # puts("#{always_print} #{verbose} '#{prefix}'  #{dts}  '#{args}'")
-
-      # not verbose and ok not to print
-      next unless verbose || always_print
-
-      if args[0].nil? && prefix == '.'
-        # dots used to log waiting periods, so okay to call fn
-        _handle_dots
-        next
-      end
-
-      # at this point, not a dot
-
-      # last call was a dot, so reset and print a newline ready for the new log line
-      if @dots != 0
-        @dots = 0
-        @fp.write("\n")
-        @runner_cfg.copy_from(@backup_cfg)
-      end
-
-      # print the full DTS requested by the user
-      if args[0].nil? && prefix.nil?
-        # rare request, so okay to call fn
-        _handle_full_dts(dts)
-        next
-      end
-
-      # print with no prefix or elapsed time
-      if @log_format == LogFormat::NONE
-        line = args.join(' ')
-        @fp.write(line)
-        @fp.write("\n")
-        next
-      end
-
-      # print with the prefix, but no elapsed time
-      if @log_format == LogFormat::PREFIX
-        line = args.join(' ')
-        if prefix.nil?
-          msg = line # raw line
-        else
-          msg = format('%-4s %s', prefix, line)
-        end
-        @fp.write(msg)
-        @fp.write("\n")
-        next
-      end
-
-      # at this point, mode is LogFormat.ELAPSED
-
-      # approximately once an hour, restart the time period
-      elapsed = Time.at(dts - @start_time)
-      if elapsed.to_f > 3600.0
-        # rare, so okay to call fn
-        # display the time at the moment the log line was saved
-        _handle_full_dts(dts)
-
-        # recalc the elapsed time, should be 0
-        # add the small value for round-off issues
-        elapsed = Time.at(dts - @start_time) #  + 0.0001)
-      end
-
-      # print prefix and elapsed time
-      line = args.join(' ')
-
-      # log the line
-      if prefix.nil?
-        msg = line
-      else
-        t_str = _get_elapsed_str(elapsed)
-        msg   = format('%s %-4s %s', t_str, prefix, line)
-      end
-
-      # assume @fp is not closed
-      @fp.write(msg)
-      @fp.write("\n")
+      tuple = @queue.pop
+      count -= 1
+      write_line(tuple)
     end
 
     # uncomment to debug
@@ -783,6 +739,93 @@ class FalconLogger
     rescue IOError
       # coverage: rare case: if stdout/file is closed this will throw an exception
     end
+  end
+
+  # -------------------
+  def write_line(tuple)
+    always_print = tuple[0]
+    verbose      = tuple[1]
+    dts          = tuple[2]
+    prefix       = tuple[3]
+    args         = tuple[4]
+
+    # uncomment to debug
+    # puts("#{always_print} #{verbose} '#{prefix}'  #{dts}  '#{args}'")
+
+    # not verbose and ok not to print
+    return unless verbose || always_print
+
+    if args[0].nil? && prefix == '.'
+      # dots used to log waiting periods, so okay to call fn
+      _handle_dots
+      return
+    end
+
+    # at this point, not a dot
+
+    # last call was a dot, so reset and print a newline ready for the new log line
+    if @dots != 0
+      @dots = 0
+      @fp.write("\n")
+      @runner_cfg.copy_from(@backup_cfg)
+    end
+
+    # print the full DTS requested by the user
+    if args[0].nil? && prefix.nil?
+      # rare request, so okay to call fn
+      _handle_full_dts(dts)
+      return
+    end
+
+    # print with no prefix or elapsed time
+    if @log_format == LogFormat::NONE
+      line = args.join(' ')
+      @fp.write(line)
+      @fp.write("\n")
+      return
+    end
+
+    # print with the prefix, but no elapsed time
+    if @log_format == LogFormat::PREFIX
+      line = args.join(' ')
+      if prefix.nil?
+        msg = line # raw line
+      else
+        msg = format('%-4s %s', prefix, line)
+      end
+      @fp.write(msg)
+      @fp.write("\n")
+      return
+    end
+
+    # at this point, mode is LogFormat.ELAPSED
+
+    # approximately once an hour, restart the time period
+    elapsed = Time.at(dts - @start_time)
+    if elapsed.to_f > 3600.0
+      # rare, so okay to call fn
+      # display the time at the moment the log line was saved
+      _handle_full_dts(dts)
+
+      # recalc the elapsed time, should be 0
+      # add the small value for round-off issues
+      elapsed = Time.at(dts - @start_time) #  + 0.0001)
+    end
+
+    # print prefix and elapsed time
+    line = args.join(' ')
+
+    # log the line
+    if prefix.nil?
+      msg = line
+    else
+      t_str = _get_elapsed_str(elapsed)
+      msg   = format('%s %-4s %s', t_str, prefix, line)
+    end
+
+    # assume @fp is not closed
+    @fp.write(msg)
+    @fp.write("\n")
   end
 
   # --------------------

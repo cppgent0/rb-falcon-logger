@@ -43,7 +43,7 @@ class LoggerTester
       @mode = 'normal'
       FileUtils.rm_f(@path)
       @log = FalconLogger.new(path: @path, mode: @mode)
-    elsif %w[null ut mock].include?(ARGV[0])
+    elsif %w[null ut mock immediate].include?(ARGV[0])
       @mode = ARGV[0]
       @log  = FalconLogger.new(mode: @mode)
     else
