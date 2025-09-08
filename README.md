@@ -1,10 +1,10 @@
-* website: <https://arrizza.com/rb-falcon-logger.html>
-* installation: see <https://arrizza.com/setup-common.html>
+* website: [Website](https://arrizza.com/rb-falcon-logger.html)
+* installation: [Common Setup](https://arrizza.com/setup-common.html)
 
 ## Summary
 
 This is a ruby gem that provides a way to run a fast logger.
-see <https://arrizza.com/python-falcon-logger.html> for a python version
+see [Python Falcon Logger](https://arrizza.com/python-falcon-logger.html) for a python version
 
 ## Sample code
 
