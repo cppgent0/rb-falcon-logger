@@ -6,7 +6,6 @@ source tools/xplat_utils/set_common_rb.sh
 # run unit tests
 function run_ut() {
   cmn_log_start 'run unit tests'
-  # repo ok:
   if [ $# = 0 ]; then
      bundle exec rake test
   else
