@@ -11,7 +11,7 @@ cmn_activate_env
 echo "=== before:"
 rm -rf ./venv/ruby/3.2.0/gems/${cmn_mod_dir_name}-0.0.1
 rm -rf ./venv/ruby/3.2.0/gems/${cmn_mod_dir_name}-0.0.2
-ls -dal  ./venv/ruby/3.2.0/gems/rb_falcon*
+ls -dal ./venv/ruby/3.2.0/gems/rb_falcon*
 
 # update the local modules
 echo "=== install:"
@@ -21,7 +21,7 @@ GEM_HOME=./venv/ruby/3.2.0 gem install --verbose --local "./${cmn_mod_dir_name}-
 # TODO add here as necessary
 
 echo "=== after:"
-ls -dal  ./venv/ruby/3.2.0/gems/rb_falcon*
+ls -dal ./venv/ruby/3.2.0/gems/rb_falcon*
 
 echo
 echo "---> ${tag}: checking for out of date gems ..."

@@ -21,11 +21,11 @@ function do_setup() {
 # ---- Main
 tag="do_publish"
 
-cmn_main_setup
+cmn_main_setup "$tag"
 cmn_run_setup
 cmn_clean_publish
 
-cmn_do_publish 'gen_constants' ''   # don't use cmn_tee
+cmn_do_publish 'gen_constants' '' # don't use cmn_tee
 cmn_check_rc
 if [ "$OVERALLRC" = 0 ] || [ "$1" = "allow" ]; then
   do_setup

@@ -16,6 +16,7 @@ rm -rf venv
 bundle lock --add-platform ruby
 bundle install
 
+# shellcheck disable=SC1091
 source tools/xplat_utils/set_common_rb.sh
 export tag="do_install"
 cmn_setup_outdir
