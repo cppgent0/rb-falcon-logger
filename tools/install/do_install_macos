@@ -5,13 +5,15 @@ if [ "$1" = "full" ]; then
   echo "---> ${tag}: Full mode ..."
   tools/xplat_utils/install/do_install_full_macos_rb
   # no additional components needed
+
   rm -f Gemfile.lock
+  rm -rf venv
+elif [ "$1" = "full2" ]; then
+  rm -f Gemfile.lock
+  rm -rf venv
 else
   echo "---> ${tag}: Fast mode ..."
 fi
-
-echo "---> ${tag}: deleting current venv ..."
-rm -rf venv
 
 bundle lock --add-platform ruby
 bundle install
