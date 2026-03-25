@@ -1,7 +1,0 @@
-#! /usr/bin/env bash
-
-source tools/xplat_utils/set_common_rb.sh
-
-# param $1: make_pdf: '' or False => no PDF, True => generate PDF
-cmn_gen_files 'gen_constants' ''
-cmn_do_doc False

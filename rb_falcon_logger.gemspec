@@ -13,7 +13,7 @@ Gem::Specification.new do |s|
 
   # common from here on
   s.name        = 'rb_falcon_logger'
-  s.version     = '0.3.0'
+  s.version     = '0.3.1'
   s.description = 'fast logger with multiple modes and formats'
   s.author      = 'J. Arrizza'
   s.email       = 'cppgent0@gmail.com'

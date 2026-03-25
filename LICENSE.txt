@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) since 2025: rb-falcon-logger Ruby Gem
+Copyright (c) since 2025: rb-falcon-logger Ruby Library
 description: fast logger with multiple modes and formats
 author:      J. Arrizza   email: cppgent0@gmail.com
 

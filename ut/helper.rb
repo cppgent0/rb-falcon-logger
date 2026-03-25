@@ -1,9 +1,13 @@
 # frozen_string_literal: true
 require 'simplecov'
-SimpleCov.external_at_exit = true # don't move to .simplecov
 
+SimpleCov.command_name('ut')
+SimpleCov.start
+
+require 'minitest/autorun'
+
+# require 'rb-falcon-logger'
 require_relative '../lib/rb_falcon_logger'
-#  require 'rb-falcon-logger'
 
 ### helper functions
 module TestHelper
