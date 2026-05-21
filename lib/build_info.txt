@@ -1,0 +1,15 @@
+/* === Build Info:
+    python_version = '3.12.3'
+    os_name = 'nt:msys2'
+    version = '0.3.1'
+    git_sha = '3607b0bd4dcb62dadb153bd7b6aa29b4b36af252'
+    git_branch = 'zpm-conversion'
+    git_uncommitted = [
+        'M  .vscode/settings.json',
+        'M  lib/version.rb',
+        'M  tools/zpm',
+        '?? lib/build_info.txt',
+    ]
+    git_unpushed = [
+    ]
+    === */
