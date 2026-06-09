@@ -2,5 +2,9 @@
 require 'rake/testtask'
 
 Rake::TestTask.new do |t|
-  t.pattern = 'ut/ut_*.rb'
+  t.libs << 'lib'
+  t.libs << 'ut'
+  t.loader = :rake
+  t.ruby_opts << '-r./ut/helper'
+  t.pattern = 'ut/test_*.rb'
 end

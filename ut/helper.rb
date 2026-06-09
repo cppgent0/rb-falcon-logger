@@ -1,8 +1,9 @@
 # frozen_string_literal: true
 require 'simplecov'
-
 SimpleCov.command_name('ut')
-SimpleCov.start
+SimpleCov.start do
+  add_filter '/ut/' # Exclude UT files from coverage
+end
 
 require 'minitest/autorun'
 
