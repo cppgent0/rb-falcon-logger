@@ -1,16 +1,12 @@
 /* === Build Info:
     python_version = '3.12.3'
-    os_name = 'posix:ubuntu'
+    os_name = 'posix:macos'
     version = '0.3.1'
-    git_sha = '03a68789fc6b7e1abd3c5f47defaece9c025d3a8'
+    git_sha = '895b7ae27424d147d451ab9774262d7a87aaab49'
     git_branch = 'zpm-conversion'
     git_uncommitted = [
-        'M  .gitignore',
-        'M  .vscode/settings.json',
-        'AM lib/build_info.txt',
-        'M  rakefile',
-        'M  tools/zpm_env',
-        'M  ut/helper.rb',
+        'M  .vscode/c_cpp_properties.json',
+        'MM lib/build_info.txt',
     ]
     git_unpushed = [
     ]
