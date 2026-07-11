@@ -87,7 +87,7 @@ class Tp017Verbosity < Minitest::Test
 
     # check related
     grp = 3
-    assert_equal("ERR  0: check false\n", lines[grp + 0][10...])
+    assert_equal("ERR  0: check false\n", lines[grp][10...])
     assert_equal("ERR  check_all false title: false\n", lines[grp + 1][10...])
     assert_equal("ERR     - 0: check_all (line 1)\n", lines[grp + 2][10...])
     assert_equal("ERR     - 0: check_all (line 2)\n", lines[grp + 3][10...])
@@ -96,7 +96,7 @@ class Tp017Verbosity < Minitest::Test
 
     # excp
     grp = 7
-    assert_equal("EXCP divided by 0\n", lines[grp + 0][10...])
+    assert_equal("EXCP divided by 0\n", lines[grp][10...])
     assert_equal("EXCP Backtrace:\n", lines[grp + 1][10...])
     assert(lines[grp + 2].start_with?('00:00.000 EXCP    '))
 
@@ -106,7 +106,7 @@ class Tp017Verbosity < Minitest::Test
 
     # standard
     grp = 10
-    assert_equal("ERR  error\n", lines[grp + 0][10...])
+    assert_equal("ERR  error\n", lines[grp][10...])
     assert_equal("CRIT critical\n", lines[grp + 1][10...])
   end
 

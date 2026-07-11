@@ -76,7 +76,7 @@ class Tp002Elapsed < Minitest::Test
     assert_equal(48, lines.length)
     grp = 0
     # e.g.                   DTS  2025/05/11 13:25:47.965
-    assert_match(/\s+DTS  \d\d\d\d\/\d\d\/\d\d \d\d:\d\d:\d\d\.\d\d\d/, lines[grp + 0])
+    assert_match(/\s+DTS  \d\d\d\d\/\d\d\/\d\d \d\d:\d\d:\d\d\.\d\d\d/, lines[grp])
     assert_equal("00:00.000 ==== 0: start\n", lines[grp + 1])
     assert_equal("     0: line\n", lines[grp + 2][10...])
     assert_equal("---> 0: highlight\n", lines[grp + 3][10...])
@@ -89,7 +89,7 @@ class Tp002Elapsed < Minitest::Test
 
     # output related
     grp = 10
-    assert_equal(" --       0: output (line none)\n", lines[grp + 0][10...])
+    assert_equal(" --       0: output (line none)\n", lines[grp][10...])
     assert_equal(" --   21] 0: output (line 21)\n", lines[grp + 1][10...])
     assert_equal(" --   22] 0: output (line 22)\n", lines[grp + 2][10...])
     assert_equal(" --    1] 0: num_output (line 1)\n", lines[grp + 3][10...])
@@ -97,7 +97,7 @@ class Tp002Elapsed < Minitest::Test
 
     # check related
     grp = 15
-    assert_equal("OK   0: check true\n", lines[grp + 0][10...])
+    assert_equal("OK   0: check true\n", lines[grp][10...])
     assert_equal("ERR  0: check false\n", lines[grp + 1][10...])
     assert_equal("OK   check_all true title: true\n", lines[grp + 2][10...])
     assert_equal("OK      - 0: check_all (line 1)\n", lines[grp + 3][10...])
@@ -108,7 +108,7 @@ class Tp002Elapsed < Minitest::Test
 
     # json
     grp = 23
-    assert_equal("     0: json list\n", lines[grp + 0][10...])
+    assert_equal("     0: json list\n", lines[grp][10...])
     assert_equal(" >   {\n", lines[grp + 1][10...])
     assert_equal(" >     \"key1\": [\n", lines[grp + 2][10...])
     assert_equal(" >       \"val1\"\n", lines[grp + 3][10...])
@@ -124,13 +124,13 @@ class Tp002Elapsed < Minitest::Test
 
     # excp
     grp = 35
-    assert_equal("EXCP divided by 0\n", lines[grp + 0][10...])
+    assert_equal("EXCP divided by 0\n", lines[grp][10...])
     assert_equal("EXCP Backtrace:\n", lines[grp + 1][10...])
     assert(lines[grp + 2][10...].start_with?('EXCP    '))
 
     # hex
     grp = 38
-    assert_equal("     0: hex 3 bytes\n", lines[grp + 0][10...])
+    assert_equal("     0: hex 3 bytes\n", lines[grp][10...])
     assert_equal("         0 0x00: 12 13 14\n", lines[grp + 1][10...])
     assert_equal("     0: hex 18 bytes\n", lines[grp + 2][10...])
     assert_equal("         0 0x00: 01 02 03 04 05 06 07 08   09 0A 0B 0C 0D 0E 0F 10\n", lines[grp + 3][10...])
@@ -142,6 +142,6 @@ class Tp002Elapsed < Minitest::Test
 
     grp = 47
     # full_dts e.g.   DTS  2025/05/11 13:25:47.965
-    assert_match(/\s+ DTS  \d\d\d\d\/\d\d\/\d\d \d\d:\d\d:\d\d\.\d\d\d\n/, lines[grp + 0])
+    assert_match(/\s+ DTS  \d\d\d\d\/\d\d\/\d\d \d\d:\d\d:\d\d\.\d\d\d\n/, lines[grp])
   end
 end

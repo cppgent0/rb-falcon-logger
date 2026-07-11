@@ -90,7 +90,7 @@ class Tp012UtModeNone < Minitest::Test
     # end
 
     grp = 0
-    assert_equal('0: start', log.ut_lines[grp + 0])
+    assert_equal('0: start', log.ut_lines[grp])
     assert_equal('line', log.ut_lines[grp + 1])
     assert_equal('highlight', log.ut_lines[grp + 2])
     assert_equal('ok', log.ut_lines[grp + 3])
@@ -101,14 +101,14 @@ class Tp012UtModeNone < Minitest::Test
     assert_equal('raw line', log.ut_lines[grp + 8])
 
     grp = 9
-    assert_equal('     output (line none)', log.ut_lines[grp + 0])
+    assert_equal('     output (line none)', log.ut_lines[grp])
     assert_equal(' 21] output (line 21)', log.ut_lines[grp + 1])
     assert_equal(' 22] output (line 22)', log.ut_lines[grp + 2])
     assert_equal('  1] num_output (line 1)', log.ut_lines[grp + 3])
     assert_equal('  2] num_output (line 2)', log.ut_lines[grp + 4])
 
     grp = 14
-    assert_equal('check true', log.ut_lines[grp + 0])
+    assert_equal('check true', log.ut_lines[grp])
     assert_equal('check false', log.ut_lines[grp + 1])
     assert_equal('check_all true title: true', log.ut_lines[grp + 2])
     assert_equal('   - check_all (line 1)', log.ut_lines[grp + 3])
@@ -118,7 +118,7 @@ class Tp012UtModeNone < Minitest::Test
     assert_equal('   - check_all (line 2)', log.ut_lines[grp + 7])
 
     grp = 22
-    assert_equal('json list', log.ut_lines[grp + 0])
+    assert_equal('json list', log.ut_lines[grp])
     assert_equal('{', log.ut_lines[grp + 1])
     assert_equal('  "key1": [', log.ut_lines[grp + 2])
     assert_equal('    "val1"', log.ut_lines[grp + 3])
@@ -127,12 +127,12 @@ class Tp012UtModeNone < Minitest::Test
 
     # excp
     grp = 28
-    assert_equal('divided by 0', log.ut_lines[grp + 0])
+    assert_equal('divided by 0', log.ut_lines[grp])
     assert_equal('Backtrace:', log.ut_lines[grp + 1])
     assert(log.ut_lines[grp + 2].start_with?('   '))
 
     grp = 31
-    assert_equal('hex 3 bytes', log.ut_lines[grp + 0])
+    assert_equal('hex 3 bytes', log.ut_lines[grp])
     assert_equal('    0 0x00: 12 13 14', log.ut_lines[grp + 1])
     assert_equal('hex 18 bytes', log.ut_lines[grp + 2])
     assert_equal('    0 0x00: 01 02 03 04 05 06 07 08   09 0A 0B 0C 0D 0E 0F 10', log.ut_lines[grp + 3])
@@ -144,11 +144,11 @@ class Tp012UtModeNone < Minitest::Test
 
     grp = 40
     # UT doesn't do DTS, but does indicate it is a DTS line
-    assert_equal('DTS', log.ut_lines[grp + 0])
+    assert_equal('DTS', log.ut_lines[grp])
     assert_equal('.', log.ut_lines[grp + 1])
 
     grp = 42
-    assert_equal('debug', log.ut_lines[grp + 0])
+    assert_equal('debug', log.ut_lines[grp])
     assert_equal('info', log.ut_lines[grp + 1])
     assert_equal('warning', log.ut_lines[grp + 2])
     assert_equal('error', log.ut_lines[grp + 3])

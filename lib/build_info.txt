@@ -1,11 +1,26 @@
 /* === Build Info:
     python_version = '3.12.3'
-    os_name = 'posix:ubuntu'
+    os_name = 'nt:msys2'
     version = '0.3.1'
-    git_sha = '0cc49ec57e22c23685e4dfa955ff0dca0b5ecd41'
+    git_sha = '43d6edc2ec9b7a3aa263b72625e72774c50e440e'
     git_branch = 'zpm-conversion'
     git_uncommitted = [
-        ' M lib/build_info.txt',
+        'M  .vscode/c_cpp_properties.json',
+        'MM lib/build_info.txt',
+        'D  tools/install/do_install_macos',
+        'D  tools/install/do_install_msys2',
+        'D  tools/install/do_install_ubu',
+        'M  tools/install/zpm_install_extra_macos',
+        'M  tools/install/zpm_install_extra_msys2',
+        'M  tools/install/zpm_install_extra_ubu',
+        'M  ut/test_tp002_elapsed.rb',
+        'M  ut/test_tp003_prefix.rb',
+        'M  ut/test_tp004_none.rb',
+        'M  ut/test_tp010_ut_mode_elapsed_format.rb',
+        'M  ut/test_tp011_ut_mode_prefix_format.rb',
+        'M  ut/test_tp012_ut_mode_none_format.rb',
+        'M  ut/test_tp017_verbosity.rb',
+        'M  ut/test_tp030_immediate_mode.rb',
     ]
     git_unpushed = [
     ]

@@ -98,7 +98,7 @@ class Tp010UtModeElapsed < Minitest::Test
     # end
 
     grp = 0
-    assert_equal('00:00.000 ==== 0: start', log.ut_lines[grp + 0])
+    assert_equal('00:00.000 ==== 0: start', log.ut_lines[grp])
     assert_equal('     line', log.ut_lines[grp + 1][10...])
     assert_equal('---> highlight', log.ut_lines[grp + 2][10...])
     assert_equal('OK   ok', log.ut_lines[grp + 3][10...])
@@ -109,14 +109,14 @@ class Tp010UtModeElapsed < Minitest::Test
     assert_equal('raw line', log.ut_lines[grp + 8])
 
     grp = 9
-    assert_equal(' --       output (line none)', log.ut_lines[grp + 0][10...])
+    assert_equal(' --       output (line none)', log.ut_lines[grp][10...])
     assert_equal(' --   21] output (line 21)', log.ut_lines[grp + 1][10...])
     assert_equal(' --   22] output (line 22)', log.ut_lines[grp + 2][10...])
     assert_equal(' --    1] num_output (line 1)', log.ut_lines[grp + 3][10...])
     assert_equal(' --    2] num_output (line 2)', log.ut_lines[grp + 4][10...])
 
     grp = 14
-    assert_equal('OK   check true', log.ut_lines[grp + 0][10...])
+    assert_equal('OK   check true', log.ut_lines[grp][10...])
     assert_equal('ERR  check false', log.ut_lines[grp + 1][10...])
     assert_equal('OK   check_all true title: true', log.ut_lines[grp + 2][10...])
     assert_equal('OK      - check_all (line 1)', log.ut_lines[grp + 3][10...])
@@ -126,7 +126,7 @@ class Tp010UtModeElapsed < Minitest::Test
     assert_equal('ERR     - check_all (line 2)', log.ut_lines[grp + 7][10...])
 
     grp = 22
-    assert_equal('     json list', log.ut_lines[grp + 0][10...])
+    assert_equal('     json list', log.ut_lines[grp][10...])
     assert_equal(' >   {', log.ut_lines[grp + 1][10...])
     assert_equal(' >     "key1": [', log.ut_lines[grp + 2][10...])
     assert_equal(' >       "val1"', log.ut_lines[grp + 3][10...])
@@ -135,12 +135,12 @@ class Tp010UtModeElapsed < Minitest::Test
 
     # excp
     grp = 28
-    assert_equal('EXCP divided by 0', log.ut_lines[grp + 0][10...])
+    assert_equal('EXCP divided by 0', log.ut_lines[grp][10...])
     assert_equal('EXCP Backtrace:', log.ut_lines[grp + 1][10...])
     assert(log.ut_lines[grp + 2][10...].start_with?('EXCP    '))
 
     grp = 31
-    assert_equal('     hex 3 bytes', log.ut_lines[grp + 0][10...])
+    assert_equal('     hex 3 bytes', log.ut_lines[grp][10...])
     assert_equal('         0 0x00: 12 13 14', log.ut_lines[grp + 1][10...])
     assert_equal('     hex 18 bytes', log.ut_lines[grp + 2][10...])
     assert_equal('         0 0x00: 01 02 03 04 05 06 07 08   09 0A 0B 0C 0D 0E 0F 10', log.ut_lines[grp + 3][10...])
@@ -152,11 +152,11 @@ class Tp010UtModeElapsed < Minitest::Test
 
     grp = 40
     # UT doesn't do DTS, but does indicate it is a DTS line
-    assert_equal('     DTS', log.ut_lines[grp + 0])
+    assert_equal('     DTS', log.ut_lines[grp])
     assert_equal('.', log.ut_lines[grp + 1])
 
     grp = 42
-    assert_equal('DBG  debug', log.ut_lines[grp + 0][10...])
+    assert_equal('DBG  debug', log.ut_lines[grp][10...])
     assert_equal('     info', log.ut_lines[grp + 1][10...])
     assert_equal('WARN warning', log.ut_lines[grp + 2][10...])
     assert_equal('ERR  error', log.ut_lines[grp + 3][10...])

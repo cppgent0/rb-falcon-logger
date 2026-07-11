@@ -74,7 +74,7 @@ class Tp003Prefix < Minitest::Test
 
     grp = 0
     # no initial DTS
-    assert_equal("==== 0: start\n", lines[grp + 0])
+    assert_equal("==== 0: start\n", lines[grp])
     assert_equal("     0: line\n", lines[grp + 1])
     assert_equal("---> 0: highlight\n", lines[grp + 2])
     assert_equal("OK   0: ok\n", lines[grp + 3])
@@ -86,7 +86,7 @@ class Tp003Prefix < Minitest::Test
 
     # output related
     grp = 9
-    assert_equal(" --       0: output (line none)\n", lines[grp + 0])
+    assert_equal(" --       0: output (line none)\n", lines[grp])
     assert_equal(" --   21] 0: output (line 21)\n", lines[grp + 1])
     assert_equal(" --   22] 0: output (line 22)\n", lines[grp + 2])
     assert_equal(" --    1] 0: num_output (line 1)\n", lines[grp + 3])
@@ -94,7 +94,7 @@ class Tp003Prefix < Minitest::Test
 
     # check related
     grp = 14
-    assert_equal("OK   0: check true\n", lines[grp + 0])
+    assert_equal("OK   0: check true\n", lines[grp])
     assert_equal("ERR  0: check false\n", lines[grp + 1])
     assert_equal("OK   check_all true title: true\n", lines[grp + 2])
     assert_equal("OK      - 0: check_all (line 1)\n", lines[grp + 3])
@@ -105,7 +105,7 @@ class Tp003Prefix < Minitest::Test
 
     # json
     grp = 22
-    assert_equal("     0: json list\n", lines[grp + 0])
+    assert_equal("     0: json list\n", lines[grp])
     assert_equal(" >   {\n", lines[grp + 1])
     assert_equal(" >     \"key1\": [\n", lines[grp + 2])
     assert_equal(" >       \"val1\"\n", lines[grp + 3])
@@ -114,13 +114,13 @@ class Tp003Prefix < Minitest::Test
 
     # excp
     grp = 28
-    assert_equal("EXCP divided by 0\n", lines[grp + 0])
+    assert_equal("EXCP divided by 0\n", lines[grp])
     assert_equal("EXCP Backtrace:\n", lines[grp + 1])
     assert(lines[grp + 2].start_with?('EXCP    '))
 
     # hex
     grp = 31
-    assert_equal("     0: hex 3 bytes\n", lines[grp + 0])
+    assert_equal("     0: hex 3 bytes\n", lines[grp])
     assert_equal("         0 0x00: 12 13 14\n", lines[grp + 1])
     assert_equal("     0: hex 18 bytes\n", lines[grp + 2])
     assert_equal("         0 0x00: 01 02 03 04 05 06 07 08   09 0A 0B 0C 0D 0E 0F 10\n", lines[grp + 3])
@@ -132,6 +132,6 @@ class Tp003Prefix < Minitest::Test
 
     grp = 40
     # full_dts e.g.      DTS  2025/05/11 13:25:47.965
-    assert_match(/DTS  \d\d\d\d\/\d\d\/\d\d \d\d:\d\d:\d\d\.\d\d\d\n/, lines[grp + 0])
+    assert_match(/DTS  \d\d\d\d\/\d\d\/\d\d \d\d:\d\d:\d\d\.\d\d\d\n/, lines[grp])
   end
 end

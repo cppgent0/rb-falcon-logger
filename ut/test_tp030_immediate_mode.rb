@@ -15,7 +15,7 @@ class Tp030ImmediateMode < Minitest::Test
     assert_equal(48, lines.length)
     grp = 0
     # e.g.                   DTS  2025/05/11 13:25:47.965
-    assert_match(/\s+DTS  \d\d\d\d\/\d\d\/\d\d \d\d:\d\d:\d\d\.\d\d\d/, lines[grp + 0])
+    assert_match(/\s+DTS  \d\d\d\d\/\d\d\/\d\d \d\d:\d\d:\d\d\.\d\d\d/, lines[grp])
     assert_equal('00:00.000 ==== 0: start', lines[grp + 1])
     assert_equal('     0: line', lines[grp + 2][10...])
     assert_equal('---> 0: highlight', lines[grp + 3][10...])
@@ -28,7 +28,7 @@ class Tp030ImmediateMode < Minitest::Test
 
     # output related
     grp = 10
-    assert_equal(' --       0: output (line none)', lines[grp + 0][10...])
+    assert_equal(' --       0: output (line none)', lines[grp][10...])
     assert_equal(' --   21] 0: output (line 21)', lines[grp + 1][10...])
     assert_equal(' --   22] 0: output (line 22)', lines[grp + 2][10...])
     assert_equal(' --    1] 0: num_output (line 1)', lines[grp + 3][10...])
@@ -36,7 +36,7 @@ class Tp030ImmediateMode < Minitest::Test
 
     # check related
     grp = 15
-    assert_equal('OK   0: check true', lines[grp + 0][10...])
+    assert_equal('OK   0: check true', lines[grp][10...])
     assert_equal('ERR  0: check false', lines[grp + 1][10...])
     assert_equal('OK   check_all true title: true', lines[grp + 2][10...])
     assert_equal('OK      - 0: check_all (line 1)', lines[grp + 3][10...])
@@ -47,7 +47,7 @@ class Tp030ImmediateMode < Minitest::Test
 
     # json
     grp = 23
-    assert_equal('     0: json list', lines[grp + 0][10...])
+    assert_equal('     0: json list', lines[grp][10...])
     assert_equal(' >   {', lines[grp + 1][10...])
     assert_equal(' >     "key1": [', lines[grp + 2][10...])
     assert_equal(' >       "val1"', lines[grp + 3][10...])
@@ -63,13 +63,13 @@ class Tp030ImmediateMode < Minitest::Test
 
     # excp
     grp = 35
-    assert_equal('EXCP divided by 0', lines[grp + 0][10...])
+    assert_equal('EXCP divided by 0', lines[grp][10...])
     assert_equal('EXCP Backtrace:', lines[grp + 1][10...])
     assert(lines[grp + 2][10...].start_with?('EXCP    '))
 
     # hex
     grp = 38
-    assert_equal('     0: hex 3 bytes', lines[grp + 0][10...])
+    assert_equal('     0: hex 3 bytes', lines[grp][10...])
     assert_equal('         0 0x00: 12 13 14', lines[grp + 1][10...])
     assert_equal('     0: hex 18 bytes', lines[grp + 2][10...])
     assert_equal('         0 0x00: 01 02 03 04 05 06 07 08   09 0A 0B 0C 0D 0E 0F 10', lines[grp + 3][10...])
@@ -81,7 +81,7 @@ class Tp030ImmediateMode < Minitest::Test
 
     grp = 47
     # full_dts e.g.   DTS  2025/05/11 13:25:47.965
-    assert_match(/\s+ DTS  \d\d\d\d\/\d\d\/\d\d \d\d:\d\d:\d\d\.\d\d\d/, lines[grp + 0])
+    assert_match(/\s+ DTS  \d\d\d\d\/\d\d\/\d\d \d\d:\d\d:\d\d\.\d\d\d/, lines[grp])
   end
 
   # --------------------
@@ -92,7 +92,7 @@ class Tp030ImmediateMode < Minitest::Test
 
     assert_equal(47, lines.length)
     grp = 0
-    assert_equal('==== 0: start', lines[grp + 0])
+    assert_equal('==== 0: start', lines[grp])
     assert_equal('     0: line', lines[grp + 1])
     assert_equal('---> 0: highlight', lines[grp + 2])
     assert_equal('OK   0: ok', lines[grp + 3])
@@ -104,7 +104,7 @@ class Tp030ImmediateMode < Minitest::Test
 
     # output related
     grp = 9
-    assert_equal(' --       0: output (line none)', lines[grp + 0])
+    assert_equal(' --       0: output (line none)', lines[grp])
     assert_equal(' --   21] 0: output (line 21)', lines[grp + 1])
     assert_equal(' --   22] 0: output (line 22)', lines[grp + 2])
     assert_equal(' --    1] 0: num_output (line 1)', lines[grp + 3])
@@ -112,7 +112,7 @@ class Tp030ImmediateMode < Minitest::Test
 
     # check related
     grp = 14
-    assert_equal('OK   0: check true', lines[grp + 0])
+    assert_equal('OK   0: check true', lines[grp])
     assert_equal('ERR  0: check false', lines[grp + 1])
     assert_equal('OK   check_all true title: true', lines[grp + 2])
     assert_equal('OK      - 0: check_all (line 1)', lines[grp + 3])
@@ -123,7 +123,7 @@ class Tp030ImmediateMode < Minitest::Test
 
     # json
     grp = 22
-    assert_equal('     0: json list', lines[grp + 0])
+    assert_equal('     0: json list', lines[grp])
     assert_equal(' >   {', lines[grp + 1])
     assert_equal(' >     "key1": [', lines[grp + 2])
     assert_equal(' >       "val1"', lines[grp + 3])
@@ -139,13 +139,13 @@ class Tp030ImmediateMode < Minitest::Test
 
     # excp
     grp = 34
-    assert_equal('EXCP divided by 0', lines[grp + 0])
+    assert_equal('EXCP divided by 0', lines[grp])
     assert_equal('EXCP Backtrace:', lines[grp + 1])
     assert(lines[grp + 2].start_with?('EXCP    '))
 
     # hex
     grp = 37
-    assert_equal('     0: hex 3 bytes', lines[grp + 0])
+    assert_equal('     0: hex 3 bytes', lines[grp])
     assert_equal('         0 0x00: 12 13 14', lines[grp + 1])
     assert_equal('     0: hex 18 bytes', lines[grp + 2])
     assert_equal('         0 0x00: 01 02 03 04 05 06 07 08   09 0A 0B 0C 0D 0E 0F 10', lines[grp + 3])
@@ -157,7 +157,7 @@ class Tp030ImmediateMode < Minitest::Test
 
     grp = 46
     # full_dts e.g.   DTS  2025/05/11 13:25:47.965
-    assert_match(/DTS  \d\d\d\d\/\d\d\/\d\d \d\d:\d\d:\d\d\.\d\d\d/, lines[grp + 0])
+    assert_match(/DTS  \d\d\d\d\/\d\d\/\d\d \d\d:\d\d:\d\d\.\d\d\d/, lines[grp])
   end
 
   # --------------------
@@ -168,7 +168,7 @@ class Tp030ImmediateMode < Minitest::Test
 
     assert_equal(47, lines.length)
     grp = 0
-    assert_equal('0: start', lines[grp + 0])
+    assert_equal('0: start', lines[grp])
     assert_equal('0: line', lines[grp + 1])
     assert_equal('0: highlight', lines[grp + 2])
     assert_equal('0: ok', lines[grp + 3])
@@ -180,7 +180,7 @@ class Tp030ImmediateMode < Minitest::Test
 
     # output related
     grp = 9
-    assert_equal('     0: output (line none)', lines[grp + 0])
+    assert_equal('     0: output (line none)', lines[grp])
     assert_equal(' 21] 0: output (line 21)', lines[grp + 1])
     assert_equal(' 22] 0: output (line 22)', lines[grp + 2])
     assert_equal('  1] 0: num_output (line 1)', lines[grp + 3])
@@ -188,7 +188,7 @@ class Tp030ImmediateMode < Minitest::Test
 
     # check related
     grp = 14
-    assert_equal('0: check true', lines[grp + 0])
+    assert_equal('0: check true', lines[grp])
     assert_equal('0: check false', lines[grp + 1])
     assert_equal('check_all true title: true', lines[grp + 2])
     assert_equal('   - 0: check_all (line 1)', lines[grp + 3])
@@ -199,7 +199,7 @@ class Tp030ImmediateMode < Minitest::Test
 
     # json
     grp = 22
-    assert_equal('0: json list', lines[grp + 0])
+    assert_equal('0: json list', lines[grp])
     assert_equal('{', lines[grp + 1])
     assert_equal('  "key1": [', lines[grp + 2])
     assert_equal('    "val1"', lines[grp + 3])
@@ -215,13 +215,13 @@ class Tp030ImmediateMode < Minitest::Test
 
     # excp
     grp = 34
-    assert_equal('divided by 0', lines[grp + 0])
+    assert_equal('divided by 0', lines[grp])
     assert_equal('Backtrace:', lines[grp + 1])
     assert('EXCP ', lines[grp + 2])
 
     # hex
     grp = 37
-    assert_equal('0: hex 3 bytes', lines[grp + 0])
+    assert_equal('0: hex 3 bytes', lines[grp])
     assert_equal('    0 0x00: 12 13 14', lines[grp + 1])
     assert_equal('0: hex 18 bytes', lines[grp + 2])
     assert_equal('    0 0x00: 01 02 03 04 05 06 07 08   09 0A 0B 0C 0D 0E 0F 10', lines[grp + 3])
@@ -233,7 +233,7 @@ class Tp030ImmediateMode < Minitest::Test
 
     grp = 46
     # full_dts e.g.   DTS  2025/05/11 13:25:47.965
-    assert_match(/DTS  \d\d\d\d\/\d\d\/\d\d \d\d:\d\d:\d\d\.\d\d\d/, lines[grp + 0])
+    assert_match(/DTS  \d\d\d\d\/\d\d\/\d\d \d\d:\d\d:\d\d\.\d\d\d/, lines[grp])
   end
 
   ###
