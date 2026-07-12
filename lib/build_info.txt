@@ -1,0 +1,12 @@
+/* === Build Info:
+    python_version = '3.12.3'
+    os_name = 'nt:msys2'
+    version = '0.3.1'
+    git_sha = '8b495a88fe6e2712024f795ebb33d18ff36917bb'
+    git_branch = 'zpm-conversion'
+    git_uncommitted = [
+        '?? lib/build_info.txt',
+    ]
+    git_unpushed = [
+    ]
+    === */
