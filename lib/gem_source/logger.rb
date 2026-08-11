@@ -237,10 +237,10 @@ class FalconLogger
     elsif @log_format == LogFormat::NONE
       @log_it = method(:_log_it_ut_none)
     else
-      # :nocov:
+      # simplecov:disable
       # coverage: cannot be done in a UT
       puts("BUG in _set_log_it_ut_fn : unhandled log format #{@log_format}")
-      # :nocov:
+      # simplecov:disable
     end
   end
 
@@ -692,10 +692,10 @@ class FalconLogger
     excp.backtrace.each do |line|
       @log_it.call([true, @verbose, now, 'EXCP', ['  ', line]].freeze)
       count += 1
-      # :nocov:
+      # simplecov:disable
       # coverage: cannot be done in a UT; minitest adds an unknown number of excp lines
       break if count > max_lines
-      # :nocov:
+      # simplecov:enable
     end
   end
 
@@ -719,10 +719,10 @@ class FalconLogger
     while count.positive?
       # in some closing/race conditions, the file may be closed in the middle of a loop
       # note this can be applied to stdout as well.
-      # :nocov:
+      # simplecov:disable
       # coverage: cannot be done in a UT
       break if @fp.closed?
-      # :nocov:
+      # simplecov:enable
 
       # get the next tuple: (always_print, verbose, dts, prefix, args)
       tuple = @queue.pop
