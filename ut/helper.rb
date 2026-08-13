@@ -5,6 +5,7 @@ SimpleCov.start
 
 require 'minitest/autorun'
 
+# repo ok:
 # require 'rb-falcon-logger'
 require_relative '../lib/rb_falcon_logger'
 
