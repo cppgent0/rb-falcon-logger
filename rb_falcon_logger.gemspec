@@ -13,7 +13,7 @@ Gem::Specification.new do |s|
 
   # common from here on
   s.name        = 'rb_falcon_logger'
-  s.version     = '1.0.0'
+  s.version     = '1.0.1'
   s.description = 'fast logger with multiple modes and formats'
   s.author      = 'J. Arrizza'
   s.email       = 'cppgent0@gmail.com'
@@ -21,6 +21,6 @@ Gem::Specification.new do |s|
   s.license     = 'MIT'
   s.metadata    = {
     'homepage_uri'    => 'https://arrizza.com/rb-falcon-logger',
-    'source_code_uri' => 'https://bitbucket.org/arrizza-public/rb-falcon-logger/src/master',
+    'source_code_uri' => 'https://github.com/cppgent0/rb-falcon-logger',
   }
 end
